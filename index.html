@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G-Sec Bhavcopy Daily Signal Scanner — India Sovereign Fixed Income</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- D3.js for Interactive Radar & Yield Curve Charts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+
+  <!-- JSZip for Client-Side NSE UDiFF Bhavcopy .csv.zip Extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-gradient-1: rgba(16, 185, 129, 0.14);
+      --bg-gradient-2: rgba(56, 189, 248, 0.14);
+      --bg-gradient-3: rgba(139, 92, 246, 0.12);
+      --glass-bg: rgba(17, 24, 39, 0.56);
+      --glass-bg-strong: rgba(15, 23, 42, 0.78);
+      --glass-bg-hover: rgba(30, 41, 59, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #eef4fa;
+      --bg-gradient-1: rgba(16, 185, 129, 0.18);
+      --bg-gradient-2: rgba(56, 189, 248, 0.20);
+      --bg-gradient-3: rgba(99, 102, 241, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.85);
+      --glass-bg-hover: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --shadow-glass: 0 10px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient Mesh Gradient Canvas */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 12% 10%, var(--bg-gradient-1), transparent 60%),
+        radial-gradient(700px circle at 88% 18%, var(--bg-gradient-2), transparent 60%),
+        radial-gradient(650px circle at 50% 92%, var(--bg-gradient-3), transparent 60%);
+    }
+
+    /* Minimalist Glass Surfaces */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .glass-input {
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-btn {
+      background: rgba(148, 163, 184, 0.10);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .glass-btn:hover {
+      background: rgba(148, 163, 184, 0.20);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(14, 165, 233, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .glass-btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .pill-active {
+      background: rgba(56, 189, 248, 0.18) !important;
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      color: #38bdf8 !important;
+      font-weight: 600;
+    }
+
+    html[data-theme="light"] .pill-active {
+      background: rgba(14, 165, 233, 0.15) !important;
+      color: #0284c7 !important;
+    }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    /* Table Row Hover */
+    .bond-row {
+      border-bottom: 1px solid var(--glass-border);
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .bond-row:hover {
+      background: var(--glass-bg-hover);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+    /* Dropzone highlight */
+    .drop-active {
+      outline: 2px dashed #10b981;
+      outline-offset: -8px;
+    }
+
+    /* Tooltip */
+    .d3-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    /* Subtle pulse for live indicator */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+  <div class="ambient-bg"></div>
+
+  <!-- Hidden File Input for NSE Bhavcopy Upload -->
+  <input type="file" id="bhavcopyFileInput" accept=".zip,.csv" class="hidden" />
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 px-4 sm:px-6 pt-3 pb-2">
+    <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400/90 to-sky-500/90 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight leading-tight">G-Sec Bhavcopy Signal Scanner</h1>
+          <div class="flex items-center gap-2 text-xs text-sec mt-0.5">
+            <span id="dataSourceBadge" class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+              <span>Dec 2026 Master Feed (30 Securities)</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnBackendModal" class="glass-btn rounded-xl px-3 py-2 text-xs font-medium inline-flex items-center gap-1.5" title="Configure Free Cloudflare Worker or GitHub JSON Backend">
+          <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="backendStatusText">Live Backend</span>
+        </button>
+
+        <button id="btnSyncLive" class="glass-btn-primary rounded-xl px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
+          <svg id="syncSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Sync Bhavcopy</span>
+        </button>
+
+        <button id="btnUploadFile" class="glass-btn rounded-xl px-3 py-2 text-xs font-medium inline-flex items-center gap-1.5" title="Drop or select NSE Bhavcopy .zip or .csv">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <span class="hidden sm:inline">Upload CSV/ZIP</span>
+        </button>
+
+        <button id="btnThemeToggle" class="glass-btn rounded-xl p-2" title="Toggle Dark / Light Glass Theme" aria-label="Toggle theme">
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-3 space-y-5">
+
+    <!-- Rule Banner + Quick Controls -->
+    <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Date & Tax Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <label for="scanDateInput" class="block text-[11px] uppercase tracking-wider text-sec font-medium mb-1">Scan / Settlement Date</label>
+            <input type="date" id="scanDateInput" value="2026-12-24" class="glass-input rounded-xl px-3 py-1.5 text-xs font-medium" />
+          </div>
+
+          <div>
+            <label for="taxSlabSelect" class="block text-[11px] uppercase tracking-wider text-sec font-medium mb-1">Income Tax Slab</label>
+            <select id="taxSlabSelect" class="glass-input rounded-xl px-3 py-1.5 text-xs font-medium">
+              <option value="0">0% (Nil / Exempt)</option>
+              <option value="0.10">10% Slab</option>
+              <option value="0.20">20% Slab</option>
+              <option value="0.30" selected>30% Slab (Max Drag)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchInput" class="block text-[11px] uppercase tracking-wider text-sec font-medium mb-1">Filter Ticker / State / ISIN</label>
+            <input type="text" id="searchInput" placeholder="e.g. 2036, MH, FRB, 721..." class="glass-input rounded-xl px-3 py-1.5 text-xs w-48 sm:w-56" />
+          </div>
+        </div>
+
+        <!-- Golden Rule Callout -->
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-2.5 text-xs max-w-md">
+          <div class="font-semibold text-emerald-400 flex items-center gap-1.5">
+            <span>Coupon-Timing Golden Rule (30/360)</span>
+          </div>
+          <p class="text-sec mt-0.5 leading-relaxed">
+            Buy <strong class="text-emerald-300 font-medium">0–40 days after</strong> a coupon date to minimize accrued interest &amp; avoid paying slab-rate tax on someone else's interest.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter Pills Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+        <!-- Instrument Categories -->
+        <div class="flex flex-wrap items-center gap-1.5" id="categoryPills">
+          <button data-cat="ALL" class="glass-btn pill-active rounded-full px-3 py-1 text-xs">All Gov Securities</button>
+          <button data-cat="GS" class="glass-btn rounded-full px-3 py-1 text-xs">Central G-Sec (GS)</button>
+          <button data-cat="SG" class="glass-btn rounded-full px-3 py-1 text-xs">State SDLs (SG)</button>
+          <button data-cat="FRB" class="glass-btn rounded-full px-3 py-1 text-xs">Floating Rate (FRB)</button>
+          <button data-cat="TB" class="glass-btn rounded-full px-3 py-1 text-xs">T-Bills (TB)</button>
+          <button data-cat="GB" class="glass-btn rounded-full px-3 py-1 text-xs">Gold Bonds (SGB)</button>
+        </div>
+
+        <!-- Verdict Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" id="verdictPills">
+          <button data-verdict="ALL" class="glass-btn pill-active rounded-full px-2.5 py-1 text-xs">All Verdicts</button>
+          <button data-verdict="STRONG BUY" class="glass-btn rounded-full px-2.5 py-1 text-xs text-emerald-400">Strong Buy</button>
+          <button data-verdict="BUY" class="glass-btn rounded-full px-2.5 py-1 text-xs text-sky-400">Buy</button>
+          <button data-verdict="WAIT" class="glass-btn rounded-full px-2.5 py-1 text-xs text-amber-400">Wait</button>
+          <button data-verdict="AVOID" class="glass-btn rounded-full px-2.5 py-1 text-xs text-rose-400">Avoid / Trap</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Glass KPI Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[11px] uppercase tracking-wider text-sec font-medium">Ex-Coupon Buy Signals</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiBuyCount" class="text-2xl sm:text-3xl font-bold text-emerald-400">--</span>
+          <span id="kpiBuySub" class="text-xs text-sec">of -- scanned</span>
+        </div>
+        <div class="text-[11px] text-mut mt-1">Freshly paid / clean entry window</div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[11px] uppercase tracking-wider text-sec font-medium">Top Clean YTM Pick</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiTopYield" class="text-2xl sm:text-3xl font-bold text-sky-400">--%</span>
+          <span id="kpiTopTicker" class="text-xs font-medium text-sec truncate">--</span>
+        </div>
+        <div id="kpiTopDetail" class="text-[11px] text-mut mt-1">Accrued: --</div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[11px] uppercase tracking-wider text-sec font-medium">Tax Traps / Avoid Now</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiAvoidCount" class="text-2xl sm:text-3xl font-bold text-rose-400">--</span>
+          <span class="text-xs text-sec">flagged</span>
+        </div>
+        <div class="text-[11px] text-mut mt-1">High accrued int. or NSE overpricing</div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[11px] uppercase tracking-wider text-sec font-medium">Avg Post-Tax Yield</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiAvgPostTax" class="text-2xl sm:text-3xl font-bold text-violet-400">--%</span>
+          <span id="kpiSlabLabel" class="text-xs text-sec">@ 30% slab</span>
+        </div>
+        <div class="text-[11px] text-mut mt-1">Factors 12.5% LTCG on discount bonds</div>
+      </div>
+    </section>
+
+    <!-- Interactive Visual Analytics Panel -->
+    <section class="glass-panel rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 id="visualTitle" class="text-sm sm:text-base font-semibold">Coupon-Timing Sweet-Spot Radar</h2>
+          <p id="visualSubtitle" class="text-xs text-sec mt-0.5">Click any security dot to simulate order tax-drag &amp; limit price. Left = clean ex-coupon zone, Right = cum-interest tax trap.</p>
+        </div>
+
+        <!-- View Switcher -->
+        <div class="inline-flex glass-input rounded-xl p-1 gap-1">
+          <button id="tabRadar" class="px-3 py-1.5 rounded-lg text-xs font-medium pill-active transition">Timing Radar</button>
+          <button id="tabCurve" class="px-3 py-1.5 rounded-lg text-xs font-medium text-sec hover:text-white transition">Yield Curve</button>
+          <button id="tabLadder" class="px-3 py-1.5 rounded-lg text-xs font-medium text-sec hover:text-white transition">Quarterly Ladder</button>
+        </div>
+      </div>
+
+      <!-- D3 Chart Container -->
+      <div id="chartWrapper" class="relative w-full h-72 sm:h-80">
+        <svg id="mainChartSvg" class="w-full h-full overflow-visible"></svg>
+      </div>
+
+      <!-- Zero-Tax-Trap Cash-Flow Ladder View (Hidden by default) -->
+      <div id="ladderWrapper" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" id="ladderGrid"></div>
+        <div class="rounded-xl bg-sky-500/10 border border-sky-500/20 p-3 text-xs text-sec leading-relaxed">
+          <strong class="text-sky-400">How this Ladder Works:</strong> Instead of buying all 4 legs today (and paying heavy accrued interest on off-cycle bonds), buy <strong class="text-emerald-400">Leg 1 right now</strong> while it is freshly ex-coupon, park the capital for later legs in a 91-day T-Bill, and roll into each leg on its exact <strong class="text-sky-300">Clean Buy Date</strong> shown above.
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Daily Bhavcopy Signal Table -->
+    <section class="glass-panel rounded-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm sm:text-base font-semibold">Daily Government Securities Signals</h2>
+          <span id="tableCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-sec font-medium">0 rows</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-sec">
+          <span>Sort by:</span>
+          <select id="sortSelect" class="glass-input rounded-lg px-2.5 py-1 text-xs">
+            <option value="score_desc">Best Timing Score</option>
+            <option value="accrued_asc">Lowest Accrued Int.</option>
+            <option value="ytm_desc">Highest YTM %</option>
+            <option value="posttax_desc">Highest Post-Tax %</option>
+            <option value="turnover_desc">Highest Liquidity</option>
+            <option value="maturity_asc">Shortest Maturity</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[880px]">
+          <thead>
+            <tr class="text-[11px] uppercase tracking-wider text-sec border-b border-white/10 bg-white/[0.02]">
+              <th class="py-3 px-4 font-medium">Security / ISIN</th>
+              <th class="py-3 px-3 font-medium">Type</th>
+              <th class="py-3 px-3 font-medium text-right">NSE Dirty / Clean</th>
+              <th class="py-3 px-3 font-medium text-right">YTM / Post-Tax</th>
+              <th class="py-3 px-3 font-medium">Coupon Dates</th>
+              <th class="py-3 px-3 font-medium text-right">Accrued (30/360)</th>
+              <th class="py-3 px-3 font-medium text-right">Vol (₹ Cr)</th>
+              <th class="py-3 px-4 font-medium text-right">Timing Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="signalsTableBody" class="text-xs">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Disclaimer Footer -->
+    <footer class="text-center text-[11px] text-mut pt-2 space-y-1">
+      <p>Calculations use RBI's 30/360 day-count convention for Indian G-Secs. NSE CM Bhavcopy prices are Dirty Prices (inclusive of accrued interest); always verify limit prices against RBI NDS-OM before placing orders.</p>
+      <p>Drag &amp; drop any official NSE UDiFF CM Bhavcopy (<code class="text-sec">.csv.zip</code> or <code class="text-sec">.csv</code>) anywhere on this page to scan immediately.</p>
+    </footer>
+  </main>
+
+  <!-- D3 Floating Tooltip -->
+  <div id="chartTooltip" class="d3-tooltip glass-strong rounded-xl p-3 text-xs shadow-xl max-w-xs"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Slide-Over Bond Detail & Tax-Drag Simulator Drawer -->
+  <div id="detailBackdrop" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm hidden"></div>
+  <aside id="detailDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md glass-strong transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 id="drawerTitle" class="text-base font-bold">--</h3>
+          <span id="drawerSeriesBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">GS</span>
+        </div>
+        <p id="drawerSub" class="text-xs text-sec mt-0.5">--</p>
+      </div>
+      <button id="btnCloseDrawer" class="glass-btn rounded-xl p-2 text-sec hover:text-white" aria-label="Close details">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawerContent" class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- Live Backend Configuration Modal -->
+  <div id="backendModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="glass-strong rounded-2xl w-full max-w-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-semibold">Free Live Backend Connector</h3>
+          <p class="text-xs text-sec mt-0.5">Connect your free Cloudflare Worker or GitHub Actions JSON feed for 1-click daily NSE Bhavcopy syncing.</p>
+        </div>
+        <button id="btnCloseBackendModal" class="glass-btn rounded-xl p-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-sec font-medium mb-1">Backend Mode</label>
+          <select id="backendTypeSelect" class="glass-input rounded-xl w-full px-3 py-2 text-xs">
+            <option value="cf_worker">Option 1: Cloudflare Worker URL (Live .zip Fetch)</option>
+            <option value="github_json">Option 2: GitHub Raw JSON URL (Daily Cron JSON)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sec font-medium mb-1">Endpoint URL</label>
+          <input type="url" id="backendUrlInput" placeholder="https://gsec-backend.yourname.workers.dev" class="glass-input rounded-xl w-full px-3 py-2 text-xs font-mono" />
+          <p id="backendUrlHint" class="text-[11px] text-mut mt-1">Paste your deployed Cloudflare Worker base URL (without trailing slash).</p>
+        </div>
+
+        <div id="backendPingResult" class="hidden rounded-xl p-3 text-xs border"></div>
+
+        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3 space-y-1.5 text-[11px] text-sec">
+          <div class="font-semibold text-sky-400">Zero-Cost Setup Summary:</div>
+          <p><strong>Cloudflare Worker:</strong> Free 100k req/day (no card). Deploy <code>cloudflare_worker_backend.js</code> at <code>dash.cloudflare.com</code>.</p>
+          <p><strong>GitHub Actions:</strong> Free public repo + cron running <code>github_daily_sync.py</code>, exposing <code>raw.githubusercontent.com/.../data/latest_gsecs.json</code>.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <button id="btnClearBackend" class="glass-btn rounded-xl px-3 py-2 text-xs text-rose-400">Reset to Demo Feed</button>
+        <div class="flex items-center gap-2">
+          <button id="btnTestPing" class="glass-btn rounded-xl px-3.5 py-2 text-xs font-medium">Test Ping</button>
+          <button id="btnSaveBackend" class="glass-btn-primary rounded-xl px-4 py-2 text-xs font-semibold">Save &amp; Sync</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * SAFE STORAGE HELPERS (Iframe-Resilient)
+     *************************************************************************/
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_) { /* ignore */ }
+    }
+    function safeStorageRemove(key) {
+      try { window.localStorage.removeItem(key); } catch (_) { /* ignore */ }
+    }
+
+    /*************************************************************************
+     * MASTER SOVEREIGN DATASET (Late Dec 2026 — RBI NDS-OM + NSE CM Reference)
+     * Covers Central G-Secs (GS), State SDLs (SG), Floating Rate (FRB),
+     * Treasury Bills (TB), and Sovereign Gold Bonds (GB).
+     *************************************************************************/
+    const STATE_NAMES = {
+      MH: 'Maharashtra', GJ: 'Gujarat', TN: 'Tamil Nadu', KA: 'Karnataka',
+      UP: 'Uttar Pradesh', RJ: 'Rajasthan', AP: 'Andhra Pradesh', TS: 'Telangana',
+      WB: 'West Bengal', KL: 'Kerala', MP: 'Madhya Pradesh', HR: 'Haryana',
+      PB: 'Punjab', BR: 'Bihar', DL: 'Delhi', OR: 'Odisha', AS: 'Assam'
+    };
+
+    const MASTER_SECURITIES = [
+      // --- CENTRAL DATED G-SECS (GS) ---
+      { symbol: '721GS2036', series: 'GS', isin: 'IN0020260090', name: '7.21% GS 2036 (New 10Y)', coupon: 7.21, maturity: '2036-12-14', couponDay: 14, couponMonths: [6, 12], ndsClean: 99.87, nseDirty: 100.25, turnoverCr: 6015 },
+      { symbol: '694GS2036', series: 'GS', isin: 'IN0020260025', name: '6.94% GS 2036 (Benchmark)', coupon: 6.94, maturity: '2036-11-11', couponDay: 11, couponMonths: [5, 11], ndsClean: 97.82, nseDirty: 98.85, turnoverCr: 6715 },
+      { symbol: '738GS2027', series: 'GS', isin: 'IN0020220037', name: '7.38% GS 2027 (Short)', coupon: 7.38, maturity: '2027-06-20', couponDay: 20, couponMonths: [6, 12], ndsClean: 100.35, nseDirty: 100.52, turnoverCr: 105 },
+      { symbol: '725GS2063', series: 'GS', isin: 'IN0020230044', name: '7.25% GS 2063 (Ultra-Long)', coupon: 7.25, maturity: '2063-06-12', couponDay: 12, couponMonths: [6, 12], ndsClean: 93.65, nseDirty: 94.15, turnoverCr: 48 },
+      { symbol: '699GS2051', series: 'GS', isin: 'IN0020210194', name: '6.99% GS 2051 (Deep Disc)', coupon: 6.99, maturity: '2051-12-15', couponDay: 15, couponMonths: [6, 12], ndsClean: 92.18, nseDirty: 92.60, turnoverCr: 74 },
+      { symbol: '667GS2050', series: 'GS', isin: 'IN0020200252', name: '6.67% GS 2050 (Tax-Smart)', coupon: 6.67, maturity: '2050-12-17', couponDay: 17, couponMonths: [6, 12], ndsClean: 89.07, nseDirty: 89.45, turnoverCr: 32 },
+      { symbol: '730GS2053', series: 'GS', isin: 'IN0020230051', name: '7.30% GS 2053', coupon: 7.30, maturity: '2053-06-19', couponDay: 19, couponMonths: [6, 12], ndsClean: 94.55, nseDirty: 94.95, turnoverCr: 62 },
+      { symbol: '754GS2036', series: 'GS', isin: 'IN0020220029', name: '7.54% GS 2036 (Above Par)', coupon: 7.54, maturity: '2036-05-23', couponDay: 23, couponMonths: [5, 11], ndsClean: 101.75, nseDirty: 103.10, turnoverCr: 45 },
+      { symbol: '734GS2064', series: 'GS', isin: 'IN0020240035', name: '7.34% GS 2064', coupon: 7.34, maturity: '2064-04-22', couponDay: 22, couponMonths: [4, 10], ndsClean: 94.66, nseDirty: 96.35, turnoverCr: 55 },
+      { symbol: '706GS2028', series: 'GS', isin: 'IN0020230010', name: '7.06% GS 2028', coupon: 7.06, maturity: '2028-04-10', couponDay: 10, couponMonths: [4, 10], ndsClean: 100.35, nseDirty: 102.05, turnoverCr: 38 },
+      { symbol: '710GS2034', series: 'GS', isin: 'IN0020240019', name: '7.10% GS 2034', coupon: 7.10, maturity: '2034-04-08', couponDay: 8, couponMonths: [4, 10], ndsClean: 99.10, nseDirty: 100.92, turnoverCr: 610 },
+      { symbol: '653GS2031', series: 'GS', isin: 'IN0020260074', name: '6.53% GS 2031', coupon: 6.53, maturity: '2031-03-07', couponDay: 7, couponMonths: [3, 9], ndsClean: 97.60, nseDirty: 99.80, turnoverCr: 880 },
+      { symbol: '740GS2062', series: 'GS', isin: 'IN0020220094', name: '7.40% GS 2062', coupon: 7.40, maturity: '2062-09-19', couponDay: 19, couponMonths: [3, 9], ndsClean: 95.23, nseDirty: 97.60, turnoverCr: 28 },
+      { symbol: '718GS2033', series: 'GS', isin: 'IN0020230085', name: '7.18% GS 2033', coupon: 7.18, maturity: '2033-08-14', couponDay: 14, couponMonths: [2, 8], ndsClean: 99.65, nseDirty: 102.55, turnoverCr: 340 },
+      { symbol: '706GS2041', series: 'GS', isin: 'IN0020260041', name: '7.06% GS 2041 (Trap Now)', coupon: 7.06, maturity: '2041-01-27', couponDay: 27, couponMonths: [1, 7], ndsClean: 96.95, nseDirty: 100.15, turnoverCr: 425 },
+      { symbol: '726GS2033', series: 'GS', isin: 'IN0020220151', name: '7.26% GS 2033 (NSE Overpriced)', coupon: 7.26, maturity: '2033-02-06', couponDay: 6, couponMonths: [2, 8], ndsClean: 100.10, nseDirty: 104.95, turnoverCr: 12 },
+
+      // --- FLOATING RATE BONDS (FRB) ---
+      { symbol: 'GOIFRB2031', series: 'FRB', isin: 'IN0020180041', name: 'GOI Floating Rate Bond 2031', coupon: 7.64, maturity: '2031-12-07', couponDay: 7, couponMonths: [6, 12], ndsClean: 101.35, nseDirty: 101.85, turnoverCr: 860 },
+      { symbol: 'GOIFRB2033', series: 'FRB', isin: 'IN0020200120', name: 'GOI Floating Rate Bond 2033', coupon: 7.72, maturity: '2033-09-22', couponDay: 22, couponMonths: [3, 9], ndsClean: 101.60, nseDirty: 103.85, turnoverCr: 290 },
+      { symbol: 'GOIFRB2034', series: 'FRB', isin: 'IN0020210137', name: 'GOI Floating Rate Bond 2034', coupon: 7.58, maturity: '2034-10-30', couponDay: 30, couponMonths: [4, 10], ndsClean: 100.85, nseDirty: 102.25, turnoverCr: 195 },
+
+      // --- STATE DEVELOPMENT LOANS (SG / SDLs) ---
+      { symbol: '748MH2036', series: 'SG', isin: 'IN2220260112', name: '7.48% Maharashtra SDL 2036', coupon: 7.48, maturity: '2036-12-16', couponDay: 16, couponMonths: [6, 12], ndsClean: 99.65, nseDirty: 100.05, turnoverCr: 85 },
+      { symbol: '751GJ2035', series: 'SG', isin: 'IN1520250084', name: '7.51% Gujarat SDL 2035', coupon: 7.51, maturity: '2035-12-10', couponDay: 10, couponMonths: [6, 12], ndsClean: 99.90, nseDirty: 100.40, turnoverCr: 64 },
+      { symbol: '754TN2036', series: 'SG', isin: 'IN3120260098', name: '7.54% Tamil Nadu SDL 2036', coupon: 7.54, maturity: '2036-11-18', couponDay: 18, couponMonths: [5, 11], ndsClean: 99.80, nseDirty: 100.80, turnoverCr: 52 },
+      { symbol: '749KA2034', series: 'SG', isin: 'IN1920240076', name: '7.49% Karnataka SDL 2034', coupon: 7.49, maturity: '2034-03-14', couponDay: 14, couponMonths: [3, 9], ndsClean: 99.72, nseDirty: 102.10, turnoverCr: 34 },
+      { symbol: '758UP2035', series: 'SG', isin: 'IN3320250141', name: '7.58% Uttar Pradesh SDL 2035', coupon: 7.58, maturity: '2035-01-20', couponDay: 20, couponMonths: [1, 7], ndsClean: 99.60, nseDirty: 103.05, turnoverCr: 41 },
+      { symbol: '755RJ2037', series: 'SG', isin: 'IN2920260053', name: '7.55% Rajasthan SDL 2037', coupon: 7.55, maturity: '2037-06-21', couponDay: 21, couponMonths: [6, 12], ndsClean: 99.45, nseDirty: 99.78, turnoverCr: 29 },
+
+      // --- TREASURY BILLS (TB — Zero Coupon, Zero Accrued Tax Trap) ---
+      { symbol: '91D250327', series: 'TB', isin: 'IN002026X384', name: '91-Day T-Bill (Mar 2027)', coupon: 0, maturity: '2027-03-25', couponDay: null, couponMonths: [], ndsClean: 98.42, nseDirty: 98.45, turnoverCr: 540 },
+      { symbol: '182D240627', series: 'TB', isin: 'IN002026Y382', name: '182-Day T-Bill (Jun 2027)', coupon: 0, maturity: '2027-06-24', couponDay: null, couponMonths: [], ndsClean: 96.76, nseDirty: 96.80, turnoverCr: 620 },
+      { symbol: '364D231227', series: 'TB', isin: 'IN002026Z389', name: '364-Day T-Bill (Dec 2027)', coupon: 0, maturity: '2027-12-23', couponDay: null, couponMonths: [], ndsClean: 93.68, nseDirty: 93.72, turnoverCr: 790 },
+
+      // --- SOVEREIGN GOLD BONDS (GB — Post-Budget 2026 Secondary Rules) ---
+      { symbol: 'SGBJUN31I', series: 'GB', isin: 'IN0020230069', name: 'SGB 2.50% Jun 2031 (Series I)', coupon: 2.50, maturity: '2031-06-27', couponDay: 27, couponMonths: [6, 12], ndsClean: 8420, nseDirty: 8510, turnoverCr: 18.4, isGold: true },
+      { symbol: 'SGBSEP31II', series: 'GB', isin: 'IN0020230101', name: 'SGB 2.50% Sep 2031 (Series II)', coupon: 2.50, maturity: '2031-09-20', couponDay: 20, couponMonths: [3, 9], ndsClean: 8400, nseDirty: 8560, turnoverCr: 14.2, isGold: true }
+    ];
+
+    /*************************************************************************
+     * APPLICATION STATE
+     *************************************************************************/
+    const state = {
+      rawSecurities: [...MASTER_SECURITIES],
+      computed: [],
+      scanDateStr: '2026-12-24',
+      taxSlab: 0.30,
+      category: 'ALL',
+      verdictFilter: 'ALL',
+      search: '',
+      sortBy: 'score_desc',
+      activeTab: 'radar',
+      selectedIsin: null,
+      dataSourceLabel: 'Dec 2026 Master Feed (30 Securities)',
+      backendType: safeStorageGet('gsec_backend_type') || 'cf_worker',
+      backendUrl: safeStorageGet('gsec_backend_url') || ''
+    };
+
+    const MONTH_SHORT = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    /*************************************************************************
+     * DATE & INDIAN 30/360 BOND MATH ENGINE
+     *************************************************************************/
+    function parseYMD(str) {
+      const parts = String(str || '').split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return new Date(Date.UTC(2026, 11, 24));
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    }
+
+    function formatDateShort(dateObj) {
+      if (!dateObj || isNaN(dateObj.getTime())) return '--';
+      const d = String(dateObj.getUTCDate()).padStart(2, '0');
+      const m = MONTH_SHORT[dateObj.getUTCMonth() + 1];
+      const y = dateObj.getUTCFullYear();
+      return `${d} ${m} ${y}`;
+    }
+
+    function formatDateDayMonth(day, months) {
+      if (!day || !months || months.length === 0) return 'Zero Coupon';
+      return months.map(m => `${String(day).padStart(2, '0')} ${MONTH_SHORT[m]}`).join(' & ');
+    }
+
+    /**
+     * Indian G-Sec 30/360 Day-Count Convention between two UTC dates
+     */
+    function days30_360(d1, d2) {
+      const y1 = d1.getUTCFullYear();
+      const m1 = d1.getUTCMonth() + 1;
+      const day1 = Math.min(d1.getUTCDate(), 30);
+      const y2 = d2.getUTCFullYear();
+      const m2 = d2.getUTCMonth() + 1;
+      const day2 = Math.min(d2.getUTCDate(), 30);
+      return (y2 - y1) * 360 + (m2 - m1) * 30 + (day2 - day1);
+    }
+
+    /**
+     * Find Last & Next Semi-Annual Coupon Dates around settlementDate
+     */
+    function getCouponWindow(sec, settleDate) {
+      if (!sec.couponMonths || sec.couponMonths.length === 0 || !sec.couponDay) {
+        return { lastCoupon: null, nextCoupon: null, daysSince: 0, daysToNext: 180, nextCleanBuy: null };
+      }
+      const year = settleDate.getUTCFullYear();
+      const candidates = [];
+      for (let y = year - 1; y <= year + 1; y++) {
+        for (const m of sec.couponMonths) {
+          const maxDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+          const d = Math.min(sec.couponDay, maxDay);
+          candidates.push(new Date(Date.UTC(y, m - 1, d)));
+        }
+      }
+      candidates.sort((a, b) => a - b);
+
+      let lastCoupon = candidates[0];
+      let nextCoupon = candidates[candidates.length - 1];
+      for (const dt of candidates) {
+        if (dt <= settleDate) lastCoupon = dt;
+        if (dt > settleDate) {
+          nextCoupon = dt;
+          break;
+        }
+      }
+
+      const daysSince = Math.max(0, Math.min(180, days30_360(lastCoupon, settleDate)));
+      const daysToNext = Math.max(0, 180 - daysSince);
+      const nextCleanBuy = new Date(nextCoupon.getTime() + 86400000);
+      return { lastCoupon, nextCoupon, daysSince, daysToNext, nextCleanBuy };
+    }
+
+    /**
+     * Semi-Annual YTM Solver (Newton-Raphson with Safe Bounds)
+     */
+    function solveYTM(cleanPrice, couponRate, yearsToMat) {
+      if (!cleanPrice || cleanPrice <= 0 || !yearsToMat || yearsToMat <= 0.02) return 0;
+
+      // Zero-Coupon (T-Bill) Annualized Yield
+      if (couponRate === 0) {
+        const days = Math.max(1, yearsToMat * 365);
+        return ((100 - cleanPrice) / cleanPrice) * (365 / days) * 100;
+      }
+
+      const periods = Math.max(1, yearsToMat * 2);
+      const c = couponRate / 2;
+      // Initial guess via current yield + pull to par
+      let y = ((couponRate + (100 - cleanPrice) / yearsToMat) / ((100 + cleanPrice) / 2)) / 2;
+      if (!isFinite(y) || y <= 0.001) y = 0.035;
+
+      for (let iter = 0; iter < 30; iter++) {
+        const factor = Math.pow(1 + y, -periods);
+        const pv = c * ((1 - factor) / y) + 100 * factor;
+        const diff = pv - cleanPrice;
+        if (Math.abs(diff) < 1e-6) break;
+
+        // Derivative d(PV)/dy
+        const dpv = c * ((periods * y * Math.pow(1 + y, -periods - 1) - (1 - factor)) / (y * y))
+                    - 100 * periods * Math.pow(1 + y, -periods - 1);
+        if (!isFinite(dpv) || Math.abs(dpv) < 1e-9) break;
+        const nextY = y - diff / dpv;
+        if (!isFinite(nextY) || nextY <= 0.0005 || nextY > 0.25) break;
+        y = nextY;
+      }
+
+      const annualized = y * 2 * 100;
+      return isFinite(annualized) ? Math.max(0, Math.min(20, annualized)) : couponRate;
+    }
+
+    /**
+     * Compute All Metrics, Tax-Drag & Timing Verdict for One Security
+     */
+    function evaluateSecurity(sec, settleDate, taxSlab) {
+      const matDate = parseYMD(sec.maturity);
+      const yearsToMat = Math.max(0.05, (matDate - settleDate) / (365.25 * 86400000));
+      const win = getCouponWindow(sec, settleDate);
+
+      // Handle Sovereign Gold Bonds separately (price per gram, 2.5% interest on issue price ~₹6000)
+      if (sec.series === 'GB' || sec.isGold) {
+        const approxIssue = 6000;
+        const accrued = (approxIssue * 0.025) * (win.daysSince / 360);
+        const verdict = win.daysSince <= 40 ? 'HOLD' : 'WAIT';
+        const reason = 'Secondary SGBs attract 12.5% LTCG (post-Budget 2026) even on RBI redemption.';
+        return {
+          ...sec,
+          yearsToMat,
+          ...win,
+          accrued,
+          cleanPrice: sec.nseDirty,
+          overpricing: 0,
+          ytm: 2.50,
+          postTaxYield: 2.50 * (1 - taxSlab),
+          verdict,
+          verdictNote: reason,
+          score: 42
+        };
+      }
+
+      // Treasury Bills (Zero Coupon — always clean!)
+      if (sec.series === 'TB') {
+        const cleanPrice = sec.nseDirty;
+        const ytm = solveYTM(cleanPrice, 0, yearsToMat);
+        const postTaxYield = ytm * (1 - taxSlab);
+        const verdict = ytm >= 6.45 ? 'BUY' : 'HOLD';
+        return {
+          ...sec,
+          yearsToMat,
+          ...win,
+          accrued: 0,
+          cleanPrice,
+          overpricing: sec.ndsClean ? +(cleanPrice - sec.ndsClean).toFixed(2) : 0,
+          ytm,
+          postTaxYield,
+          verdict,
+          verdictNote: 'Zero coupon = zero accrued tax trap. Ideal short-term cash or F&O collateral.',
+          score: 76 + (ytm - 6.0) * 5
+        };
+      }
+
+      // Standard Coupon-Bearing Bonds (GS, SG, FRB)
+      const accrued = +(sec.coupon * (win.daysSince / 360)).toFixed(3);
+      const impliedClean = +(sec.nseDirty - accrued).toFixed(2);
+      const fairRef = sec.ndsClean || impliedClean;
+      const overpricing = +(impliedClean - fairRef).toFixed(2);
+
+      const ytm = solveYTM(impliedClean, sec.coupon, yearsToMat);
+
+      // Post-Tax Effective Yield:
+      // Annual coupon taxed at slab; pull-to-par capital gain taxed at 12.5% LTCG if held > 1yr
+      const annualCouponAfterTax = sec.coupon * (1 - taxSlab);
+      const capGainAnnual = (100 - impliedClean) / Math.max(1, yearsToMat);
+      const capGainTaxRate = yearsToMat > 1 ? 0.125 : taxSlab;
+      const capGainAfterTax = capGainAnnual > 0 ? capGainAnnual * (1 - capGainTaxRate) : capGainAnnual;
+      const postTaxYield = Math.max(0, ((annualCouponAfterTax + capGainAfterTax) / impliedClean) * 100);
+
+      // Timing Verdict Logic
+      let verdict = 'HOLD';
+      let verdictNote = '';
+      let score = 50;
+
+      if (overpricing >= 1.75) {
+        verdict = 'AVOID';
+        verdictNote = `NSE retail overpricing (+₹${overpricing.toFixed(2)} above NDS-OM). Use limit order or RBI Retail Direct.`;
+        score = 18;
+      } else if (win.daysSince >= 135) {
+        verdict = 'AVOID';
+        verdictNote = `Cum-interest tax trap (${win.daysSince}d accrued, ₹${accrued.toFixed(2)}). Wait until ${formatDateShort(win.nextCleanBuy)}.`;
+        score = 22;
+      } else if (win.daysSince >= 95) {
+        verdict = 'WAIT';
+        verdictNote = `High accrued interest (₹${accrued.toFixed(2)}). Cleaner entry on ${formatDateShort(win.nextCleanBuy)}.`;
+        score = 45;
+      } else if (win.daysSince <= 35) {
+        if (impliedClean <= 101.6 && ytm >= 6.95) {
+          verdict = 'STRONG BUY';
+          verdictNote = `Freshly ex-coupon (${win.daysSince}d accrued). Minimal tax drag & attractive ${ytm.toFixed(2)}% YTM.`;
+          score = 92 + Math.min(8, (ytm - 7.0) * 8) - (impliedClean > 100 ? 3 : 0);
+        } else {
+          verdict = 'BUY';
+          verdictNote = `Freshly ex-coupon (${win.daysSince}d accrued). Clean timing window.`;
+          score = 80;
+        }
+      } else if (win.daysSince <= 65) {
+        if (impliedClean > 101.2 && sec.series !== 'FRB') {
+          verdict = 'HOLD';
+          verdictNote = `Trading above par (₹${impliedClean.toFixed(2)}) — higher coupon tax drag vs below-par peers.`;
+          score = 58;
+        } else {
+          verdict = 'BUY';
+          verdictNote = `Clean entry window (${win.daysSince}d accrued). Good balance of liquidity & yield.`;
+          score = 78 + (impliedClean < 99 ? 4 : 0);
+        }
+      } else {
+        verdict = 'HOLD';
+        verdictNote = `Mid-cycle (${win.daysSince}d accrued). Acceptable if holding long-term; fresher bonds available.`;
+        score = 60;
+      }
+
+      // Liquidity small tie-breaker
+      if (sec.turnoverCr >= 500) score += 3;
+
+      return {
+        ...sec,
+        yearsToMat,
+        ...win,
+        accrued,
+        cleanPrice: impliedClean,
+        overpricing,
+        ytm,
+        postTaxYield,
+        verdict,
+        verdictNote,
+        score: Math.round(score)
+      };
+    }
+
+    /*************************************************************************
+     * NSE BHAVCOPY CSV / ZIP PARSER (UDiFF + Legacy Formats)
+     *************************************************************************/
+    function decodeGovtSecurityRow(symbol, series, isin, rawName, dirtyPrice, turnoverCr) {
+      // First check if ISIN exists in Master DB for exact coupon dates & NDS reference
+      const known = MASTER_SECURITIES.find(m => m.isin === isin || m.symbol === symbol);
+      if (known) {
+        return {
+          ...known,
+          nseDirty: dirtyPrice,
+          turnoverCr: turnoverCr > 0 ? turnoverCr : known.turnoverCr
+        };
+      }
+
+      // SGB Detection
+      if (series === 'GB' || symbol.startsWith('SGB')) {
+        return {
+          symbol, series: 'GB', isin,
+          name: rawName || `Sovereign Gold Bond (${symbol})`,
+          coupon: 2.50, maturity: '2031-08-01', couponDay: 15, couponMonths: [2, 8],
+          ndsClean: dirtyPrice, nseDirty: dirtyPrice, turnoverCr, isGold: true
+        };
+      }
+
+      // Treasury Bill Detection (e.g., 91D250327, 182D240627, 364D231227)
+      const tbMatch = symbol.match(/^(91|182|364)D(\d{2})(\d{2})(\d{2})/);
+      if (series === 'TB' || tbMatch) {
+        let mat = '2027-06-30';
+        if (tbMatch) {
+          mat = `20${tbMatch[4]}-${tbMatch[3]}-${tbMatch[2]}`;
+        }
+        return {
+          symbol, series: 'TB', isin,
+          name: rawName || `${tbMatch ? tbMatch[1] + '-Day ' : ''}T-Bill (${symbol})`,
+          coupon: 0, maturity: mat, couponDay: null, couponMonths: [],
+          ndsClean: dirtyPrice, nseDirty: dirtyPrice, turnoverCr
+        };
+      }
+
+      // Floating Rate Bond Detection
+      if (symbol.includes('FRB')) {
+        const yrMatch = symbol.match(/(20\d{2})/);
+        const matYear = yrMatch ? yrMatch[1] : '2033';
+        return {
+          symbol, series: 'FRB', isin,
+          name: rawName || `GOI FRB ${matYear}`,
+          coupon: 7.60, maturity: `${matYear}-06-15`, couponDay: 15, couponMonths: [6, 12],
+          ndsClean: dirtyPrice, nseDirty: dirtyPrice, turnoverCr
+        };
+      }
+
+      // Central G-Sec or State SDL Regex (e.g., 718GS2033, 748MH2036, 654GS2032)
+      const gsMatch = symbol.match(/^(\d{3,4})([A-Z]{2})(20\d{2})$/);
+      let coupon = 7.15;
+      let matYear = '2034';
+      let resolvedSeries = series === 'SG' ? 'SG' : 'GS';
+      let displayName = rawName || symbol;
+
+      if (gsMatch) {
+        const rawCpn = gsMatch[1];
+        coupon = rawCpn.length === 3 ? parseInt(rawCpn, 10) / 100 : parseInt(rawCpn, 10) / 100;
+        const code = gsMatch[2];
+        matYear = gsMatch[3];
+        if (code !== 'GS' && STATE_NAMES[code]) {
+          resolvedSeries = 'SG';
+          displayName = `${coupon.toFixed(2)}% ${STATE_NAMES[code]} SDL ${matYear}`;
+        } else {
+          displayName = `${coupon.toFixed(2)}% GS ${matYear}`;
+        }
+      }
+
+      // Estimate coupon month deterministically from ISIN hash if not in master catalog
+      const hashNum = (isin || symbol).split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const firstMonth = (hashNum % 6) + 1;
+      const couponDay = (hashNum % 25) + 2;
+
+      return {
+        symbol,
+        series: resolvedSeries,
+        isin,
+        name: displayName,
+        coupon,
+        maturity: `${matYear}-${String(firstMonth + 6).padStart(2, '0')}-${String(couponDay).padStart(2, '0')}`,
+        couponDay,
+        couponMonths: [firstMonth, firstMonth + 6],
+        ndsClean: null,
+        nseDirty: dirtyPrice,
+        turnoverCr
+      };
+    }
+
+    function parseCsvText(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) throw new Error('CSV appears empty.');
+
+      // Parse CSV header (handles quoted fields cleanly)
+      const splitLine = (line) => {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+
+      const headers = splitLine(lines[0]).map(h => h.replace(/^"|"$/g, '').trim().toUpperCase());
+      const idxOf = (...names) => {
+        for (const n of names) {
+          const idx = headers.indexOf(n);
+          if (idx !== -1) return idx;
+        }
+        return -1;
+      };
+
+      const iSym = idxOf('TCKRSYMB', 'SYMBOL');
+      const iSer = idxOf('SCTYSRS', 'SERIES');
+      const iIsin = idxOf('ISIN');
+      const iName = idxOf('FININSTRMNM', 'DESCRIPTION', 'SECURITY');
+      const iClose = idxOf('CLSPRIC', 'CLOSE', 'LASTPRIC', 'LAST');
+      const iVal = idxOf('TTLTRFVAL', 'TOTTRDVAL');
+      const iDate = idxOf('TRADDT', 'TIMESTAMP');
+
+      if (iSym === -1 || iClose === -1) {
+        throw new Error('Could not find NSE Bhavcopy columns (TckrSymb/SYMBOL & ClsPric/CLOSE).');
+      }
+
+      const govtSeriesSet = new Set(['GS', 'SG', 'TB', 'GC', 'GB']);
+      const extracted = [];
+      let detectedDate = null;
+
+      for (let r = 1; r < lines.length; r++) {
+        const cols = splitLine(lines[r]);
+        if (cols.length < 4) continue;
+
+        const symbol = (cols[iSym] || '').toUpperCase();
+        const series = iSer !== -1 ? (cols[iSer] || '').toUpperCase() : '';
+        const isin = iIsin !== -1 ? (cols[iIsin] || '').toUpperCase() : '';
+        const name = iName !== -1 ? (cols[iName] || '') : '';
+        const closeRaw = (cols[iClose] || '').replace(/,/g, '');
+        const valRaw = iVal !== -1 ? (cols[iVal] || '0').replace(/,/g, '') : '0';
+
+        const isGovt = govtSeriesSet.has(series) || symbol.startsWith('SGB') || isin.startsWith('IN00');
+        if (!isGovt) continue;
+
+        const dirtyPrice = parseFloat(closeRaw);
+        if (!isFinite(dirtyPrice) || dirtyPrice <= 0) continue;
+
+        const turnoverCr = +(parseFloat(valRaw || '0') / 1e7).toFixed(2);
+        if (!detectedDate && iDate !== -1 && cols[iDate]) {
+          const dStr = cols[iDate].trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(dStr)) detectedDate = dStr;
+        }
+
+        extracted.push(decodeGovtSecurityRow(symbol, series, isin, name, dirtyPrice, turnoverCr));
+      }
+
+      if (extracted.length === 0) {
+        throw new Error('No Government Securities (GS/SG/TB/GB) found in this Bhavcopy.');
+      }
+      return { securities: extracted, tradeDate: detectedDate };
+    }
+
+    async function ingestArrayBufferOrFile(buffer, fileName) {
+      let csvText = '';
+      const bytes = new Uint8Array(buffer.slice(0, 2));
+      const isZip = fileName.toLowerCase().endsWith('.zip') || (bytes[0] === 0x50 && bytes[1] === 0x4B);
+
+      if (isZip) {
+        if (typeof JSZip === 'undefined') throw new Error('JSZip library not loaded.');
+        const zip = await JSZip.loadAsync(buffer);
+        const csvName = Object.keys(zip.files).find(n => n.toLowerCase().endsWith('.csv'));
+        if (!csvName) throw new Error('No CSV found inside ZIP archive.');
+        csvText = await zip.files[csvName].async('string');
+      } else {
+        csvText = new TextDecoder('utf-8').decode(buffer);
+      }
+
+      const parsed = parseCsvText(csvText);
+      state.rawSecurities = parsed.securities;
+      if (parsed.tradeDate) {
+        state.scanDateStr = parsed.tradeDate;
+        document.getElementById('scanDateInput').value = parsed.tradeDate;
+      }
+      state.dataSourceLabel = `Live NSE Bhavcopy (${parsed.securities.length} Securities)`;
+      safeStorageSet('gsec_last_dataset', JSON.stringify({
+        label: state.dataSourceLabel,
+        tradeDate: state.scanDateStr,
+        securities: parsed.securities
+      }));
+      recomputeAndRender();
+      showToast(`Loaded ${parsed.securities.length} Government Securities from ${fileName}`, 'success');
+    }
+
+    /*************************************************************************
+     * LIVE BACKEND SYNC (Cloudflare Worker OR GitHub Raw JSON)
+     *************************************************************************/
+    async function syncFromLiveBackend() {
+      const url = (state.backendUrl || '').trim().replace(/\/+$/, '');
+      if (!url) {
+        openBackendModal();
+        showToast('Connect your free Cloudflare Worker or GitHub JSON URL to sync live NSE data.', 'info');
+        return;
+      }
+
+      const spinner = document.getElementById('syncSpinner');
+      spinner.classList.add('animate-spin');
+
+      try {
+        if (state.backendType === 'github_json' || url.endsWith('.json')) {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} from GitHub JSON`);
+          const data = await resp.json();
+          if (!data.securities || !Array.isArray(data.securities)) {
+            throw new Error('JSON missing "securities" array.');
+          }
+          const mapped = data.securities.map(s =>
+            decodeGovtSecurityRow(s.symbol, s.series, s.isin, s.name, s.nseDirty, s.turnoverCr || 0)
+          );
+          state.rawSecurities = mapped;
+          if (data.tradeDate) {
+            state.scanDateStr = data.tradeDate;
+            document.getElementById('scanDateInput').value = data.tradeDate;
+          }
+          state.dataSourceLabel = `GitHub Sync · ${data.tradeDate || 'Latest'} (${mapped.length})`;
+          safeStorageSet('gsec_last_dataset', JSON.stringify({
+            label: state.dataSourceLabel,
+            tradeDate: state.scanDateStr,
+            securities: mapped
+          }));
+          recomputeAndRender();
+          showToast(`Synced ${mapped.length} G-Secs for ${data.tradeDate || 'latest day'}!`, 'success');
+        } else {
+          // Cloudflare Worker Mode
+          const target = `${url}/api/latest`;
+          const resp = await fetch(target, { cache: 'no-store' });
+          if (!resp.ok) {
+            let errText = `HTTP ${resp.status}`;
+            try {
+              const j = await resp.json();
+              if (j.error) errText = j.error;
+            } catch (_) {}
+            throw new Error(errText);
+          }
+          const bDate = resp.headers.get('X-Bhavcopy-Date');
+          const buf = await resp.arrayBuffer();
+          await ingestArrayBufferOrFile(buf, `NSE_Bhavcopy_${bDate || 'latest'}.zip`);
+          if (bDate) {
+            state.scanDateStr = bDate;
+            document.getElementById('scanDateInput').value = bDate;
+            state.dataSourceLabel = `Live CF Worker · ${bDate} (${state.rawSecurities.length})`;
+            recomputeAndRender();
+          }
+        }
+      } catch (err) {
+        showToast(`Sync failed: ${err.message}`, 'error');
+      } finally {
+        spinner.classList.remove('animate-spin');
+      }
+    }
+
+    /*************************************************************************
+     * FILTERING, SORTING & CORE RENDER PIPELINE
+     *************************************************************************/
+    function getFilteredSecurities() {
+      const q = state.search.trim().toLowerCase();
+      return state.computed
+        .filter(item => {
+          if (state.category !== 'ALL' && item.series !== state.category) return false;
+          if (state.verdictFilter !== 'ALL' && item.verdict !== state.verdictFilter) return false;
+          if (q) {
+            const hay = `${item.symbol} ${item.name} ${item.isin} ${item.series}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          switch (state.sortBy) {
+            case 'accrued_asc': return a.accrued - b.accrued;
+            case 'ytm_desc': return b.ytm - a.ytm;
+            case 'posttax_desc': return b.postTaxYield - a.postTaxYield;
+            case 'turnover_desc': return (b.turnoverCr || 0) - (a.turnoverCr || 0);
+            case 'maturity_asc': return a.yearsToMat - b.yearsToMat;
+            default: return b.score - a.score;
+          }
+        });
+    }
+
+    function recomputeAndRender() {
+      const settleDate = parseYMD(state.scanDateStr);
+      state.computed = state.rawSecurities.map(s => evaluateSecurity(s, settleDate, state.taxSlab));
+
+      // Update header source badge
+      document.getElementById('dataSourceBadge').innerHTML = `
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+        <span>${state.dataSourceLabel}</span>
+      `;
+
+      updateBackendBadge();
+      renderKPIs();
+      renderTable();
+
+      if (state.activeTab === 'ladder') {
+        renderLadder();
+      } else {
+        renderChart();
+      }
+    }
+
+    function updateBackendBadge() {
+      const dot = document.getElementById('backendStatusDot');
+      const txt = document.getElementById('backendStatusText');
+      if (state.backendUrl) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.textContent = state.backendType === 'github_json' ? 'Backend: GitHub' : 'Backend: CF Worker';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'Connect Backend';
+      }
+    }
+
+    function renderKPIs() {
+      const list = getFilteredSecurities();
+      const buyList = list.filter(d => d.verdict === 'STRONG BUY' || d.verdict === 'BUY');
+      const avoidList = list.filter(d => d.verdict === 'AVOID' || d.verdict === 'WAIT');
+      const bondOnly = list.filter(d => d.series !== 'GB');
+
+      document.getElementById('kpiBuyCount').textContent = buyList.length;
+      document.getElementById('kpiBuySub').textContent = `of ${list.length} filtered`;
+      document.getElementById('kpiAvoidCount').textContent = avoidList.length;
+
+      const topPick = [...buyList]
+        .filter(d => d.series !== 'GB')
+        .sort((a, b) => b.ytm - a.ytm)[0] || bondOnly.sort((a, b) => b.ytm - a.ytm)[0];
+
+      if (topPick) {
+        document.getElementById('kpiTopYield').textContent = `${topPick.ytm.toFixed(2)}%`;
+        document.getElementById('kpiTopTicker').textContent = topPick.symbol;
+        document.getElementById('kpiTopDetail').textContent =
+          topPick.series === 'TB'
+            ? 'Zero Coupon T-Bill · Clean Entry'
+            : `Accrued: ₹${topPick.accrued.toFixed(2)} (${topPick.daysSince}d ex-coupon)`;
+      } else {
+        document.getElementById('kpiTopYield').textContent = '--%';
+        document.getElementById('kpiTopTicker').textContent = 'None';
+        document.getElementById('kpiTopDetail').textContent = 'Adjust filters';
+      }
+
+      const avgPostTax = bondOnly.length
+        ? bondOnly.reduce((acc, d) => acc + d.postTaxYield, 0) / bondOnly.length
+        : 0;
+      document.getElementById('kpiAvgPostTax').textContent = `${avgPostTax.toFixed(2)}%`;
+      document.getElementById('kpiSlabLabel').textContent = `@ ${Math.round(state.taxSlab * 100)}% slab`;
+    }
+
+    function verdictBadgeHtml(verdict) {
+      const map = {
+        'STRONG BUY': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35',
+        'BUY': 'bg-sky-500/20 text-sky-300 border-sky-400/35',
+        'HOLD': 'bg-slate-500/20 text-slate-300 border-slate-400/30',
+        'WAIT': 'bg-amber-500/20 text-amber-300 border-amber-400/35',
+        'AVOID': 'bg-rose-500/20 text-rose-300 border-rose-400/35'
+      };
+      const cls = map[verdict] || map.HOLD;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${verdict}</span>`;
+    }
+
+    function seriesBadgeHtml(series) {
+      const map = {
+        GS: 'bg-sky-500/15 text-sky-300',
+        SG: 'bg-violet-500/15 text-violet-300',
+        FRB: 'bg-teal-500/15 text-teal-300',
+        TB: 'bg-emerald-500/15 text-emerald-300',
+        GB: 'bg-amber-500/15 text-amber-300'
+      };
+      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${map[series] || 'bg-white/10 text-sec'}">${series}</span>`;
+    }
+
+    function renderTable() {
+      const rows = getFilteredSecurities();
+      const tbody = document.getElementById('signalsTableBody');
+      document.getElementById('tableCountBadge').textContent = `${rows.length} securities`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-12 text-center text-sec">No government securities match your current filters.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(d => {
+        const overTag = d.overpricing >= 1.5
+          ? `<div class="text-[10px] text-rose-400 mt-0.5">+₹${d.overpricing.toFixed(2)} NSE prem.</div>`
+          : '';
+        const accruedColor = d.accrued >= 2.0 ? 'text-rose-400' : d.accrued <= 0.6 ? 'text-emerald-400' : 'text-amber-300';
+        const waitHint = (d.verdict === 'WAIT' || d.verdict === 'AVOID') && d.nextCleanBuy && d.overpricing < 1.75
+          ? `<div class="text-[10px] text-sec mt-0.5">Buy ${formatDateShort(d.nextCleanBuy)}</div>`
+          : '';
+
+        return `
+          <tr class="bond-row" data-isin="${d.isin}">
+            <td class="py-3 px-4">
+              <div class="font-semibold text-[13px]">${d.name}</div>
+              <div class="text-[11px] text-mut font-mono">${d.symbol} · ${d.isin}</div>
+            </td>
+            <td class="py-3 px-3">${seriesBadgeHtml(d.series)}</td>
+            <td class="py-3 px-3 text-right font-mono">
+              <div class="font-medium">₹${d.nseDirty.toFixed(2)}</div>
+              <div class="text-[11px] text-sec">Clean ₹${d.cleanPrice.toFixed(2)}</div>
+              ${overTag}
+            </td>
+            <td class="py-3 px-3 text-right font-mono">
+              <div class="font-semibold text-sky-400">${d.ytm.toFixed(2)}%</div>
+              <div class="text-[11px] text-sec">Net ${d.postTaxYield.toFixed(2)}%</div>
+            </td>
+            <td class="py-3 px-3">
+              <div>${formatDateDayMonth(d.couponDay, d.couponMonths)}</div>
+              <div class="text-[11px] text-mut">Mat: ${d.maturity}</div>
+            </td>
+            <td class="py-3 px-3 text-right font-mono">
+              <div class="font-semibold ${accruedColor}">₹${d.accrued.toFixed(2)}</div>
+              <div class="text-[11px] text-mut">${d.series === 'TB' ? '0d (Zero Cpn)' : d.daysSince + 'd / 180d'}</div>
+            </td>
+            <td class="py-3 px-3 text-right font-mono text-sec">${(d.turnoverCr || 0).toLocaleString('en-IN')}</td>
+            <td class="py-3 px-4 text-right">
+              ${verdictBadgeHtml(d.verdict)}
+              ${waitHint}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Attach click handlers to open detail drawer
+      tbody.querySelectorAll('.bond-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const found = state.computed.find(x => x.isin === tr.dataset.isin);
+          if (found) openDetailDrawer(found);
+        });
+      });
+    }
+
+    /*************************************************************************
+     * D3.JS INTERACTIVE CHARTS (TIMING RADAR & SOVEREIGN YIELD CURVE)
+     *************************************************************************/
+    function renderChart() {
+      const svgEl = document.getElementById('mainChartSvg');
+      if (!svgEl || typeof d3 === 'undefined') return;
+
+      const wrapper = document.getElementById('chartWrapper');
+      const width = wrapper.clientWidth || 720;
+      const height = wrapper.clientHeight || 300;
+
+      const svg = d3.select(svgEl);
+      svg.selectAll('*').remove();
+      svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const axisColor = isLight ? '#475569' : '#94a3b8';
+      const gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.07)';
+
+      const margin = { top: 20, right: 26, bottom: 42, left: 50 };
+      const innerW = Math.max(200, width - margin.left - margin.right);
+      const innerH = Math.max(140, height - margin.top - margin.bottom);
+
+      const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+      // Exclude SGBs from yield scale
+      const plotData = getFilteredSecurities().filter(d => d.series !== 'GB');
+      if (plotData.length === 0) {
+        g.append('text')
+          .attr('x', innerW / 2)
+          .attr('y', innerH / 2)
+          .attr('text-anchor', 'middle')
+          .attr('fill', axisColor)
+          .attr('font-size', '12px')
+          .text('No fixed-income securities in current filter');
+        return;
+      }
+
+      const rawMin = d3.min(plotData, d => d.ytm) || 6.0;
+      const rawMax = d3.max(plotData, d => d.ytm) || 8.0;
+      const yMin = Math.max(4.5, rawMin - 0.35);
+      const yMax = Math.max(yMin + 0.6, rawMax + 0.35);
+
+      const yScale = d3.scaleLinear().domain([yMin, yMax]).range([innerH, 0]);
+
+      const verdictColors = {
+        'STRONG BUY': '#10b981',
+        'BUY': '#38bdf8',
+        'HOLD': '#94a3b8',
+        'WAIT': '#f59e0b',
+        'AVOID': '#f43f5e'
+      };
+
+      const tooltip = d3.select('#chartTooltip');
+
+      let xScale;
+      if (state.activeTab === 'radar') {
+        xScale = d3.scaleLinear().domain([0, 180]).range([0, innerW]);
+
+        // Sweet-Spot Shaded Zone (0 to 40 days)
+        g.append('rect')
+          .attr('x', xScale(0)).attr('y', 0)
+          .attr('width', xScale(40) - xScale(0)).attr('height', innerH)
+          .attr('fill', 'rgba(16, 185, 129, 0.09)')
+          .attr('rx', 6);
+        g.append('text')
+          .attr('x', xScale(20)).attr('y', 14)
+          .attr('text-anchor', 'middle').attr('fill', '#10b981')
+          .attr('font-size', '10px').attr('font-weight', '600')
+          .text('SWEET SPOT');
+
+        // Cum-Interest Trap Zone (135 to 180 days)
+        g.append('rect')
+          .attr('x', xScale(135)).attr('y', 0)
+          .attr('width', xScale(180) - xScale(135)).attr('height', innerH)
+          .attr('fill', 'rgba(244, 63, 94, 0.09)')
+          .attr('rx', 6);
+        g.append('text')
+          .attr('x', xScale(157.5)).attr('y', 14)
+          .attr('text-anchor', 'middle').attr('fill', '#f43f5e')
+          .attr('font-size', '10px').attr('font-weight', '600')
+          .text('TAX TRAP');
+      } else {
+        const maxYr = Math.max(10, d3.max(plotData, d => d.yearsToMat) + 2);
+        xScale = d3.scaleLinear().domain([0, maxYr]).range([0, innerW]);
+      }
+
+      // Grid lines
+      g.append('g')
+        .call(d3.axisLeft(yScale).ticks(5).tickSize(-innerW).tickFormat(''))
+        .selectAll('line').attr('stroke', gridColor);
+      g.selectAll('.domain').remove();
+
+      // X Axis
+      const xAxisG = g.append('g')
+        .attr('transform', `translate(0,${innerH})`)
+        .call(d3.axisBottom(xScale).ticks(6).tickFormat(d => state.activeTab === 'radar' ? `${d}d` : `${d}Y`));
+      xAxisG.selectAll('text').attr('fill', axisColor).attr('font-size', '11px');
+      xAxisG.selectAll('line, path').attr('stroke', gridColor);
+
+      // Y Axis
+      const yAxisG = g.append('g')
+        .call(d3.axisLeft(yScale).ticks(5).tickFormat(d => `${d.toFixed(1)}%`));
+      yAxisG.selectAll('text').attr('fill', axisColor).attr('font-size', '11px');
+      yAxisG.selectAll('line, path').attr('stroke', gridColor);
+
+      // Axis Labels
+      g.append('text')
+        .attr('x', innerW / 2).attr('y', innerH + 34)
+        .attr('text-anchor', 'middle').attr('fill', axisColor).attr('font-size', '11px')
+        .text(state.activeTab === 'radar' ? 'Days Since Last Interest Payment (30/360)' : 'Years to Maturity');
+
+      // Yield Curve smooth trend line (when in Curve mode)
+      if (state.activeTab === 'curve') {
+        const gsCurve = plotData.filter(d => d.series === 'GS' || d.series === 'TB')
+          .sort((a, b) => a.yearsToMat - b.yearsToMat);
+        if (gsCurve.length >= 2) {
+          const lineGen = d3.line()
+            .x(d => xScale(d.yearsToMat))
+            .y(d => yScale(d.ytm))
+            .curve(d3.curveMonotoneX);
+          g.append('path')
+            .datum(gsCurve)
+            .attr('fill', 'none')
+            .attr('stroke', 'rgba(56, 189, 248, 0.35)')
+            .attr('stroke-width', 2)
+            .attr('stroke-dasharray', '4,4')
+            .attr('d', lineGen);
+        }
+      }
+
+      // Plot Dots
+      const rScale = d3.scaleSqrt().domain([0, 7000]).range([5.5, 13]).clamp(true);
+
+      g.selectAll('circle.bond-dot')
+        .data(plotData)
+        .enter()
+        .append('circle')
+        .attr('class', 'bond-dot')
+        .attr('cx', d => xScale(state.activeTab === 'radar' ? d.daysSince : d.yearsToMat))
+        .attr('cy', d => yScale(d.ytm))
+        .attr('r', d => rScale(d.turnoverCr || 30))
+        .attr('fill', d => verdictColors[d.verdict] || '#94a3b8')
+        .attr('fill-opacity', 0.82)
+        .attr('stroke', '#ffffff')
+        .attr('stroke-opacity', 0.55)
+        .attr('stroke-width', 1.4)
+        .style('cursor', 'pointer')
+        .on('mouseenter', function(event, d) {
+          d3.select(this).transition().duration(120).attr('r', rScale(d.turnoverCr || 30) + 3).attr('fill-opacity', 1);
+          tooltip.style('opacity', 1).html(`
+            <div class="font-semibold text-sm">${d.name}</div>
+            <div class="text-sec font-mono text-[11px] mb-1.5">${d.symbol} · ${d.series}</div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
+              <span class="text-sec">YTM / Net:</span><span class="font-mono font-semibold text-sky-400">${d.ytm.toFixed(2)}% / ${d.postTaxYield.toFixed(2)}%</span>
+              <span class="text-sec">Clean LTP:</span><span class="font-mono">₹${d.cleanPrice.toFixed(2)}</span>
+              <span class="text-sec">Accrued:</span><span class="font-mono">₹${d.accrued.toFixed(2)} (${d.daysSince}d)</span>
+              <span class="text-sec">Verdict:</span><span class="font-semibold">${d.verdict}</span>
+            </div>
+            <div class="text-[10px] text-mut mt-1.5">Click dot to open Tax-Drag Simulator</div>
+          `);
+        })
+        .on('mousemove', function(event) {
+          const x = Math.min(window.innerWidth - 270, event.clientX + 14);
+          const y = Math.max(12, event.clientY - 24);
+          tooltip.style('left', `${x}px`).style('top', `${y}px`);
+        })
+        .on('mouseleave', function(event, d) {
+          d3.select(this).transition().duration(120).attr('r', rScale(d.turnoverCr || 30)).attr('fill-opacity', 0.82);
+          tooltip.style('opacity', 0);
+        })
+        .on('click', (event, d) => {
+          tooltip.style('opacity', 0);
+          openDetailDrawer(d);
+        });
+    }
+
+    /*************************************************************************
+     * ZERO-TAX-TRAP QUARTERLY CASH-FLOW LADDER BUILDER
+     *************************************************************************/
+    function renderLadder() {
+      const grid = document.getElementById('ladderGrid');
+      const couponBonds = state.computed.filter(d => d.series !== 'TB' && d.series !== 'GB' && d.couponMonths.length === 2);
+
+      const pairConfigs = [
+        { label: 'Jun & Dec Payout', months: [6, 12], accent: 'emerald' },
+        { label: 'Mar & Sep Payout', months: [3, 9], accent: 'sky' },
+        { label: 'May & Nov Payout', months: [5, 11], accent: 'violet' },
+        { label: 'Jan & Jul / Feb & Aug', months: [1, 7, 2, 8], accent: 'amber' }
+      ];
+
+      grid.innerHTML = pairConfigs.map(cfg => {
+        const matches = couponBonds
+          .filter(b => b.couponMonths.some(m => cfg.months.includes(m)))
+          .sort((a, b) => b.score - a.score);
+        const pick = matches[0];
+
+        if (!pick) {
+          return `<div class="glass-input rounded-2xl p-4 text-xs text-sec">No bond found for ${cfg.label}</div>`;
+        }
+
+        const buyNow = pick.daysSince <= 45;
+        const timingBadge = buyNow
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">BUY NOW</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">WAIT → ${formatDateShort(pick.nextCleanBuy)}</span>`;
+
+        return `
+          <div class="glass-input rounded-2xl p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-sky-400/40 transition" onclick="openDetailByIsin('${pick.isin}')">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-sec">${cfg.label}</span>
+              ${timingBadge}
+            </div>
+            <div>
+              <div class="font-semibold text-sm">${pick.name}</div>
+              <div class="text-[11px] text-mut font-mono mt-0.5">${pick.symbol} · ${formatDateDayMonth(pick.couponDay, pick.couponMonths)}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
+              <div>
+                <div class="text-mut">YTM / Net</div>
+                <div class="font-mono font-semibold text-sky-400">${pick.ytm.toFixed(2)}% / ${pick.postTaxYield.toFixed(2)}%</div>
+              </div>
+              <div class="text-right">
+                <div class="text-mut">Accrued Now</div>
+                <div class="font-mono font-semibold ${buyNow ? 'text-emerald-400' : 'text-amber-300'}">₹${pick.accrued.toFixed(2)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * SLIDE-OVER BOND INSPECTOR & TAX-DRAG SIMULATOR
+     *************************************************************************/
+    window.openDetailByIsin = function(isin) {
+      const found = state.computed.find(x => x.isin === isin);
+      if (found) openDetailDrawer(found);
+    };
+
+    function openDetailDrawer(bond) {
+      state.selectedIsin = bond.isin;
+      document.getElementById('drawerTitle').textContent = bond.name;
+      document.getElementById('drawerSeriesBadge').textContent = bond.series;
+      document.getElementById('drawerSub').textContent = `${bond.symbol} · ISIN ${bond.isin} · Matures ${bond.maturity}`;
+
+      renderDrawerBody(bond, 100000);
+
+      document.getElementById('detailBackdrop').classList.remove('hidden');
+      requestAnimationFrame(() => {
+        document.getElementById('detailDrawer').classList.remove('translate-x-full');
+      });
+    }
+
+    function renderDrawerBody(bond, faceValue) {
+      const qtyUnits = faceValue / 100;
+      const dirtyOutlay = bond.isGold ? faceValue : qtyUnits * bond.nseDirty;
+      const accruedPaid = bond.isGold ? 0 : qtyUnits * bond.accrued;
+      const cleanCost = dirtyOutlay - accruedPaid;
+      const nextHalfCoupon = bond.series === 'TB' ? 0 : qtyUnits * (bond.coupon / 2);
+      const taxOnNextCoupon = nextHalfCoupon * state.taxSlab;
+      const unfairTaxOnAccrued = accruedPaid * state.taxSlab;
+      const fairDirtyLimit = (bond.ndsClean || bond.cleanPrice) + bond.accrued;
+
+      document.getElementById('drawerContent').innerHTML = `
+        <!-- Timing Verdict Card -->
+        <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sec font-medium">Timing Verdict</span>
+            ${verdictBadgeHtml(bond.verdict)}
+          </div>
+          <p class="text-sec leading-relaxed">${bond.verdictNote}</p>
+          ${bond.nextCleanBuy ? `
+            <div class="pt-2 border-t border-white/10 flex justify-between text-[11px]">
+              <span class="text-mut">Next Zero-Accrued Entry Date:</span>
+              <span class="font-semibold text-emerald-400">${formatDateShort(bond.nextCleanBuy)}</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Core Metrics Grid -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] text-mut">YTM (Annualized)</div>
+            <div class="text-lg font-bold text-sky-400 font-mono mt-0.5">${bond.ytm.toFixed(2)}%</div>
+          </div>
+          <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] text-mut">Post-Tax Net (${Math.round(state.taxSlab * 100)}%)</div>
+            <div class="text-lg font-bold text-violet-400 font-mono mt-0.5">${bond.postTaxYield.toFixed(2)}%</div>
+          </div>
+          <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] text-mut">NSE Dirty / Clean</div>
+            <div class="text-sm font-semibold font-mono mt-0.5">₹${bond.nseDirty.toFixed(2)} / ₹${bond.cleanPrice.toFixed(2)}</div>
+          </div>
+          <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] text-mut">30/360 Accrued (${bond.daysSince}d)</div>
+            <div class="text-sm font-semibold font-mono mt-0.5">₹${bond.accrued.toFixed(2)} / 100</div>
+          </div>
+        </div>
+
+        <!-- Order & Tax-Drag Simulator -->
+        <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">Order &amp; Tax-Drag Simulator</span>
+            <span class="text-[11px] text-mut">Min ₹10,000</span>
+          </div>
+          <div>
+            <label class="block text-[11px] text-sec mb-1">Face Value Investment (₹)</label>
+            <input type="number" id="simFaceInput" step="10000" min="10000" value="${faceValue}" class="glass-input rounded-xl w-full px-3 py-2 text-xs font-mono" />
+          </div>
+
+          <div class="space-y-2 pt-1 text-xs">
+            <div class="flex justify-between">
+              <span class="text-sec">Clean Principal Cost:</span>
+              <span class="font-mono font-medium">₹${Math.round(cleanCost).toLocaleString('en-IN')}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-sec">Upfront Accrued Paid to Seller:</span>
+              <span class="font-mono font-semibold ${accruedPaid > 1500 ? 'text-rose-400' : 'text-emerald-400'}">₹${Math.round(accruedPaid).toLocaleString('en-IN')}</span>
+            </div>
+            <div class="flex justify-between font-semibold border-t border-white/10 pt-2">
+              <span>Total Upfront NSE Outlay:</span>
+              <span class="font-mono">₹${Math.round(dirtyOutlay).toLocaleString('en-IN')}</span>
+            </div>
+            ${bond.series !== 'TB' && !bond.isGold ? `
+              <div class="flex justify-between pt-1">
+                <span class="text-sec">Next 6-Mo Coupon Credited:</span>
+                <span class="font-mono text-emerald-400">+₹${Math.round(nextHalfCoupon).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sec">Tax on First Coupon (${Math.round(state.taxSlab * 100)}%):</span>
+                <span class="font-mono text-amber-300">-₹${Math.round(taxOnNextCoupon).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sec">Avoidable Tax on Seller's Accrued:</span>
+                <span class="font-mono font-semibold ${unfairTaxOnAccrued > 300 ? 'text-rose-400' : 'text-emerald-400'}">₹${Math.round(unfairTaxOnAccrued).toLocaleString('en-IN')}</span>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Execution Checklist -->
+        <div class="rounded-2xl p-4 bg-sky-500/10 border border-sky-500/20 space-y-2">
+          <div class="font-semibold text-sky-300">Smart Execution Limit Order Guide</div>
+          <p class="text-sec leading-relaxed">
+            If buying on NSE (Zerodha / Groww), never use Market Orders. Place a strict Limit Order near
+            <strong class="text-white font-mono">₹${fairDirtyLimit.toFixed(2)}</strong> (Dirty), or buy directly at institutional clean spreads on <strong>RBI Retail Direct (NDS-OM)</strong>.
+          </p>
+        </div>
+      `;
+
+      const simInput = document.getElementById('simFaceInput');
+      if (simInput) {
+        simInput.addEventListener('change', () => {
+          const val = Math.max(10000, parseFloat(simInput.value) || 100000);
+          renderDrawerBody(bond, val);
+        });
+      }
+    }
+
+    function closeDetailDrawer() {
+      document.getElementById('detailDrawer').classList.add('translate-x-full');
+      setTimeout(() => {
+        document.getElementById('detailBackdrop').classList.add('hidden');
+      }, 260);
+    }
+
+    /*************************************************************************
+     * LIVE BACKEND MODAL & TOAST NOTIFICATIONS
+     *************************************************************************/
+    function openBackendModal() {
+      const modal = document.getElementById('backendModal');
+      document.getElementById('backendTypeSelect').value = state.backendType;
+      document.getElementById('backendUrlInput').value = state.backendUrl;
+      document.getElementById('backendPingResult').classList.add('hidden');
+      updateBackendHint();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackendModal() {
+      const modal = document.getElementById('backendModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateBackendHint() {
+      const type = document.getElementById('backendTypeSelect').value;
+      const input = document.getElementById('backendUrlInput');
+      const hint = document.getElementById('backendUrlHint');
+      if (type === 'github_json') {
+        input.placeholder = 'https://raw.githubusercontent.com/<user>/<repo>/main/data/latest_gsecs.json';
+        hint.textContent = 'Paste the raw GitHub URL pointing to your automated data/latest_gsecs.json file.';
+      } else {
+        input.placeholder = 'https://gsec-backend.yourname.workers.dev';
+        hint.textContent = 'Paste your deployed Cloudflare Worker base URL (no trailing slash).';
+      }
+    }
+
+    async function testBackendPing() {
+      const type = document.getElementById('backendTypeSelect').value;
+      const url = document.getElementById('backendUrlInput').value.trim().replace(/\/+$/, '');
+      const box = document.getElementById('backendPingResult');
+      if (!url) {
+        box.className = 'rounded-xl p-3 text-xs border border-amber-400/40 bg-amber-500/10 text-amber-300';
+        box.textContent = 'Please enter a valid https:// URL first.';
+        return;
+      }
+
+      box.className = 'rounded-xl p-3 text-xs border border-sky-400/30 bg-sky-500/10 text-sky-300';
+      box.textContent = 'Pinging backend...';
+
+      try {
+        const probeUrl = type === 'github_json' ? url : `${url}/api/health`;
+        const resp = await fetch(probeUrl, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const json = await resp.json();
+        box.className = 'rounded-xl p-3 text-xs border border-emerald-400/40 bg-emerald-500/10 text-emerald-300';
+        box.textContent = type === 'github_json'
+          ? `Connected! Found ${json.count || (json.securities ? json.securities.length : 0)} securities (Trade Date: ${json.tradeDate || 'OK'}).`
+          : `Connected! ${json.service || 'Worker Online'} (Status: ${json.status || 'ok'}).`;
+      } catch (err) {
+        box.className = 'rounded-xl p-3 text-xs border border-rose-400/40 bg-rose-500/10 text-rose-300';
+        box.textContent = `Ping failed: ${err.message}. Check URL & CORS settings.`;
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'border-emerald-400/40 text-emerald-300',
+        error: 'border-rose-400/40 text-rose-300',
+        info: 'border-sky-400/40 text-sky-300'
+      };
+      const el = document.createElement('div');
+      el.className = `glass-strong rounded-xl px-4 py-3 text-xs border shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 4200);
+    }
+
+    /*************************************************************************
+     * INITIALIZATION & EVENT WIRING
+     *************************************************************************/
+    function setActiveTab(tabName) {
+      state.activeTab = tabName;
+      const tabs = { radar: 'tabRadar', curve: 'tabCurve', ladder: 'tabLadder' };
+      Object.entries(tabs).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (key === tabName) {
+          btn.classList.add('pill-active');
+          btn.classList.remove('text-sec');
+        } else {
+          btn.classList.remove('pill-active');
+          btn.classList.add('text-sec');
+        }
+      });
+
+      const chartWrap = document.getElementById('chartWrapper');
+      const ladderWrap = document.getElementById('ladderWrapper');
+      const title = document.getElementById('visualTitle');
+      const subtitle = document.getElementById('visualSubtitle');
+
+      if (tabName === 'ladder') {
+        chartWrap.classList.add('hidden');
+        ladderWrap.classList.remove('hidden');
+        title.textContent = 'Zero-Tax-Trap Quarterly Cash-Flow Ladder';
+        subtitle.textContent = 'Stage your purchases right after each bond’s ex-date to receive sovereign coupons every quarter without accrued-interest tax drag.';
+        renderLadder();
+      } else {
+        ladderWrap.classList.add('hidden');
+        chartWrap.classList.remove('hidden');
+        if (tabName === 'radar') {
+          title.textContent = 'Coupon-Timing Sweet-Spot Radar';
+          subtitle.textContent = 'Click any security dot to simulate order tax-drag & limit price. Left = clean ex-coupon zone, Right = cum-interest tax trap.';
+        } else {
+          title.textContent = 'India Sovereign Yield Curve (YTM vs. Maturity)';
+          subtitle.textContent = 'Compare Central G-Secs, State SDLs, Floating Rate Bonds, and T-Bills across maturities.';
+        }
+        renderChart();
+      }
+    }
+
+    function initApp() {
+      // Restore saved theme
+      const savedTheme = safeStorageGet('gsec_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('iconSun').classList.toggle('hidden', savedTheme === 'dark');
+      document.getElementById('iconMoon').classList.toggle('hidden', savedTheme === 'light');
+
+      // Restore cached Bhavcopy dataset if valid
+      try {
+        const cached = safeStorageGet('gsec_last_dataset');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.securities) && parsed.securities.length > 0) {
+            state.rawSecurities = parsed.securities;
+            state.dataSourceLabel = parsed.label || `Cached Bhavcopy (${parsed.securities.length})`;
+            if (parsed.tradeDate) {
+              state.scanDateStr = parsed.tradeDate;
+              document.getElementById('scanDateInput').value = parsed.tradeDate;
+            }
+          }
+        }
+      } catch (_) {
+        safeStorageRemove('gsec_last_dataset');
+      }
+
+      // Wire Controls
+      document.getElementById('scanDateInput').addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.scanDateStr = e.target.value;
+          recomputeAndRender();
+        }
+      });
+
+      document.getElementById('taxSlabSelect').addEventListener('change', (e) => {
+        state.taxSlab = parseFloat(e.target.value) || 0;
+        recomputeAndRender();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderKPIs();
+        renderTable();
+        if (state.activeTab !== 'ladder') renderChart();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderTable();
+      });
+
+      // Category Pills
+      document.querySelectorAll('#categoryPills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#categoryPills button').forEach(b => b.classList.remove('pill-active'));
+          btn.classList.add('pill-active');
+          state.category = btn.dataset.cat;
+          renderKPIs();
+          renderTable();
+          if (state.activeTab !== 'ladder') renderChart();
+        });
+      });
+
+      // Verdict Pills
+      document.querySelectorAll('#verdictPills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#verdictPills button').forEach(b => b.classList.remove('pill-active'));
+          btn.classList.add('pill-active');
+          state.verdictFilter = btn.dataset.verdict;
+          renderKPIs();
+          renderTable();
+          if (state.activeTab !== 'ladder') renderChart();
+        });
+      });
+
+      // Tabs
+      document.getElementById('tabRadar').addEventListener('click', () => setActiveTab('radar'));
+      document.getElementById('tabCurve').addEventListener('click', () => setActiveTab('curve'));
+      document.getElementById('tabLadder').addEventListener('click', () => setActiveTab('ladder'));
+
+      // Theme Toggle
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        safeStorageSet('gsec_theme', next);
+        document.getElementById('iconSun').classList.toggle('hidden', next === 'dark');
+        document.getElementById('iconMoon').classList.toggle('hidden', next === 'light');
+        if (state.activeTab !== 'ladder') renderChart();
+      });
+
+      // File Upload & Drag-and-Drop
+      const fileInput = document.getElementById('bhavcopyFileInput');
+      document.getElementById('btnUploadFile').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const buf = await file.arrayBuffer();
+          await ingestArrayBufferOrFile(buf, file.name);
+        } catch (err) {
+          showToast(`Upload error: ${err.message}`, 'error');
+        }
+        fileInput.value = '';
+      });
+
+      document.body.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        document.body.classList.add('drop-active');
+      });
+      document.body.addEventListener('dragleave', () => {
+        document.body.classList.remove('drop-active');
+      });
+      document.body.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        document.body.classList.remove('drop-active');
+        const file = e.dataTransfer && e.dataTransfer.files[0];
+        if (!file) return;
+        try {
+          const buf = await file.arrayBuffer();
+          await ingestArrayBufferOrFile(buf, file.name);
+        } catch (err) {
+          showToast(`Drop error: ${err.message}`, 'error');
+        }
+      });
+
+      // Live Sync & Backend Modal
+      document.getElementById('btnSyncLive').addEventListener('click', syncFromLiveBackend);
+      document.getElementById('btnBackendModal').addEventListener('click', openBackendModal);
+      document.getElementById('btnCloseBackendModal').addEventListener('click', closeBackendModal);
+      document.getElementById('backendTypeSelect').addEventListener('change', updateBackendHint);
+      document.getElementById('btnTestPing').addEventListener('click', testBackendPing);
+
+      document.getElementById('btnSaveBackend').addEventListener('click', () => {
+        state.backendType = document.getElementById('backendTypeSelect').value;
+        state.backendUrl = document.getElementById('backendUrlInput').value.trim().replace(/\/+$/, '');
+        safeStorageSet('gsec_backend_type', state.backendType);
+        safeStorageSet('gsec_backend_url', state.backendUrl);
+        updateBackendBadge();
+        closeBackendModal();
+        if (state.backendUrl) syncFromLiveBackend();
+      });
+
+      document.getElementById('btnClearBackend').addEventListener('click', () => {
+        state.backendUrl = '';
+        safeStorageRemove('gsec_backend_url');
+        safeStorageRemove('gsec_last_dataset');
+        state.rawSecurities = [...MASTER_SECURITIES];
+        state.scanDateStr = '2026-12-24';
+        document.getElementById('scanDateInput').value = '2026-12-24';
+        state.dataSourceLabel = 'Dec 2026 Master Feed (30 Securities)';
+        closeBackendModal();
+        recomputeAndRender();
+        showToast('Restored built-in Dec 2026 Master Sovereign Feed.', 'info');
+      });
+
+      // Drawer Close
+      document.getElementById('btnCloseDrawer').addEventListener('click', closeDetailDrawer);
+      document.getElementById('detailBackdrop').addEventListener('click', closeDetailDrawer);
+
+      // Responsive Chart Redraw on Resize
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.activeTab !== 'ladder') renderChart();
+        }, 120);
+      });
+
+      // Initial Render with Fail-Safe
+      try {
+        recomputeAndRender();
+      } catch (err) {
+        safeStorageRemove('gsec_last_dataset');
+        state.rawSecurities = [...MASTER_SECURITIES];
+        state.dataSourceLabel = 'Dec 2026 Master Feed (30 Securities)';
+        recomputeAndRender();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
