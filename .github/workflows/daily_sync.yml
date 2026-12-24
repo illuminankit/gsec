@@ -1,0 +1,39 @@
+name: Daily NSE G-Sec Bhavcopy Sync
+
+on:
+  schedule:
+    # Runs at 6:30 PM IST (13:00 UTC) and 7:30 PM IST (14:00 UTC), Mon–Fri
+    - cron: '0 13 * * 1-5'
+    - cron: '0 14 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-bhavcopy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run NSE G-Sec Bhavcopy sync script
+        run: python github_daily_sync.py
+
+      - name: Commit and push updated data
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d "data" ]; then
+            git add data/
+            git diff --staged --quiet || (git commit -m "chore: update daily G-Sec Bhavcopy data" && git push)
+          fi
