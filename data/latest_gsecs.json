@@ -1,402 +1,375 @@
 {
-  "tradeDate": "2026-12-31",
-  "generatedAtUtc": "2026-12-31T20:48:03.737960+00:00",
-  "count": 114,
+  "tradeDate": "2027-01-01",
+  "generatedAtUtc": "2027-01-01T20:40:59.401207+00:00",
+  "count": 108,
   "securities": [
     {
       "symbol": "SGBJUN28",
       "series": "GB",
       "isin": "IN0020200104",
       "name": "2.5%GOLDBONDS2028SR-III",
-      "nseDirty": 12295.46,
-      "turnoverRs": 1119976.97,
-      "turnoverCr": 0.11
+      "nseDirty": 12309.86,
+      "turnoverRs": 2998034.76,
+      "turnoverCr": 0.3
     },
     {
       "symbol": "SGBN28VIII",
       "series": "GB",
       "isin": "IN0020200286",
       "name": "2.5%GOLDBONDS2028SR-VIII",
-      "nseDirty": 12280.82,
-      "turnoverRs": 848677.1,
-      "turnoverCr": 0.08
+      "nseDirty": 12345.25,
+      "turnoverRs": 1162189.49,
+      "turnoverCr": 0.12
     },
     {
       "symbol": "SGBMAY29I",
       "series": "GB",
       "isin": "IN0020210053",
       "name": "2.5%GOLDBONDS2029SR-I",
-      "nseDirty": 12341.97,
-      "turnoverRs": 9385826.32,
-      "turnoverCr": 0.94
+      "nseDirty": 12376.15,
+      "turnoverRs": 4539296.77,
+      "turnoverCr": 0.45
     },
     {
       "symbol": "SGBJUN29II",
       "series": "GB",
       "isin": "IN0020210061",
       "name": "2.5%GOLDBONDS2029SR-II",
-      "nseDirty": 12326.78,
-      "turnoverRs": 2340555.54,
-      "turnoverCr": 0.23
+      "nseDirty": 12337.31,
+      "turnoverRs": 2909578.97,
+      "turnoverCr": 0.29
     },
     {
       "symbol": "SGBJU29III",
       "series": "GB",
       "isin": "IN0020210087",
       "name": "2.5%GOLDBONDS2029SR-III",
-      "nseDirty": 12290.23,
-      "turnoverRs": 5226754.44,
-      "turnoverCr": 0.52
+      "nseDirty": 12374.99,
+      "turnoverRs": 1063584.4,
+      "turnoverCr": 0.11
     },
     {
       "symbol": "SGBSEP29VI",
       "series": "GB",
       "isin": "IN0020210145",
       "name": "2.5%GOLDBONDS2029SR-VI",
-      "nseDirty": 12307.93,
-      "turnoverRs": 3218854.42,
-      "turnoverCr": 0.32
+      "nseDirty": 12396.25,
+      "turnoverRs": 1052418.66,
+      "turnoverCr": 0.11
     },
     {
       "symbol": "SGBNV29VII",
       "series": "GB",
       "isin": "IN0020210178",
       "name": "2.5%GOLDBONDS2029SR-VII",
-      "nseDirty": 12312.1,
-      "turnoverRs": 3757284.71,
-      "turnoverCr": 0.38
+      "nseDirty": 12334.37,
+      "turnoverRs": 3640400.07,
+      "turnoverCr": 0.36
     },
     {
       "symbol": "SGBJUN27",
       "series": "GB",
       "isin": "IN0020190073",
       "name": "2.50%GOLDBONDS2027SR-I",
-      "nseDirty": 12280.83,
-      "turnoverRs": 355327.01,
-      "turnoverCr": 0.04
-    },
-    {
-      "symbol": "SGBJUL27",
-      "series": "GB",
-      "isin": "IN0020190081",
-      "name": "2.50%GOLDBONDS2027SR-II",
-      "nseDirty": 12625.0,
-      "turnoverRs": 50185.0,
-      "turnoverCr": 0.01
+      "nseDirty": 12338.35,
+      "turnoverRs": 344316.7,
+      "turnoverCr": 0.03
     },
     {
       "symbol": "SGBAUG27",
       "series": "GB",
       "isin": "IN0020190107",
       "name": "2.50%GOLDBONDS2027SR-III",
-      "nseDirty": 12300.0,
-      "turnoverRs": 61658.0,
-      "turnoverCr": 0.01
+      "nseDirty": 12301.0,
+      "turnoverRs": 24602.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "SGBSEP27",
       "series": "GB",
       "isin": "IN0020190115",
       "name": "2.50%GOLDBONDS2027SR-IV",
-      "nseDirty": 12350.0,
-      "turnoverRs": 61750.0,
-      "turnoverCr": 0.01
-    },
-    {
-      "symbol": "SGBJAN27",
-      "series": "GB",
-      "isin": "IN0020180462",
-      "name": "2.50%GOLDBONDS2027SR-V",
-      "nseDirty": 12325.0,
-      "turnoverRs": 801995.0,
-      "turnoverCr": 0.08
+      "nseDirty": 12300.0,
+      "turnoverRs": 12300.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "SGBOCT27",
       "series": "GB",
       "isin": "IN0020190370",
       "name": "2.50%GOLDBONDS2027SR-V",
-      "nseDirty": 12275.0,
-      "turnoverRs": 216890.06,
-      "turnoverCr": 0.02
+      "nseDirty": 12320.0,
+      "turnoverRs": 2040498.17,
+      "turnoverCr": 0.2
     },
     {
-      "symbol": "SGBFEB27",
+      "symbol": "SGBOCT27VI",
       "series": "GB",
-      "isin": "IN0020180561",
+      "isin": "IN0020190388",
       "name": "2.50%GOLDBONDS2027SR-VI",
-      "nseDirty": 12325.0,
-      "turnoverRs": 24725.0,
-      "turnoverCr": 0.0
+      "nseDirty": 12350.0,
+      "turnoverRs": 123500.0,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "SGBDC27VII",
       "series": "GB",
       "isin": "IN0020190461",
       "name": "2.50%GOLDBONDS2027SR-VII",
-      "nseDirty": 12267.53,
-      "turnoverRs": 489993.66,
-      "turnoverCr": 0.05
+      "nseDirty": 12350.0,
+      "turnoverRs": 248929.01,
+      "turnoverCr": 0.02
     },
     {
       "symbol": "SGBAPR28I",
       "series": "GB",
       "isin": "IN0020200062",
       "name": "2.50%GOLDBONDS2028SR-I",
-      "nseDirty": 12339.8,
-      "turnoverRs": 592874.96,
-      "turnoverCr": 0.06
+      "nseDirty": 12353.53,
+      "turnoverRs": 1889605.3,
+      "turnoverCr": 0.19
     },
     {
       "symbol": "SGBMAY28",
       "series": "GB",
       "isin": "IN0020200088",
       "name": "2.50%GOLDBONDS2028SR-II",
-      "nseDirty": 12298.99,
-      "turnoverRs": 1007974.84,
-      "turnoverCr": 0.1
+      "nseDirty": 12478.99,
+      "turnoverRs": 1286063.07,
+      "turnoverCr": 0.13
     },
     {
       "symbol": "SGBJUL28IV",
       "series": "GB",
       "isin": "IN0020200146",
       "name": "2.50%GOLDBONDS2028SR-IV",
-      "nseDirty": 12389.97,
-      "turnoverRs": 2816382.85,
-      "turnoverCr": 0.28
-    },
-    {
-      "symbol": "SGBFEB28IX",
-      "series": "GB",
-      "isin": "IN0020190545",
-      "name": "2.50%GOLDBONDS2028SR-IX",
-      "nseDirty": 12300.0,
-      "turnoverRs": 49500.0,
-      "turnoverCr": 0.0
+      "nseDirty": 12370.02,
+      "turnoverRs": 1163635.61,
+      "turnoverCr": 0.12
     },
     {
       "symbol": "SGBAUG28V",
       "series": "GB",
       "isin": "IN0020200161",
       "name": "2.50%GOLDBONDS2028SR-V",
-      "nseDirty": 12329.58,
-      "turnoverRs": 12151447.83,
-      "turnoverCr": 1.22
+      "nseDirty": 12360.04,
+      "turnoverRs": 5901004.27,
+      "turnoverCr": 0.59
     },
     {
       "symbol": "SGBSEP28VI",
       "series": "GB",
       "isin": "IN0020200195",
       "name": "2.50%GOLDBONDS2028SR-VI",
-      "nseDirty": 12299.36,
-      "turnoverRs": 2129617.97,
-      "turnoverCr": 0.21
+      "nseDirty": 12367.11,
+      "turnoverRs": 3579903.09,
+      "turnoverCr": 0.36
     },
     {
       "symbol": "SGBOC28VII",
       "series": "GB",
       "isin": "IN0020200203",
       "name": "2.50%GOLDBONDS2028SR-VII",
-      "nseDirty": 12291.9,
-      "turnoverRs": 2558888.0,
-      "turnoverCr": 0.26
-    },
-    {
-      "symbol": "SGBJ28VIII",
-      "series": "GB",
-      "isin": "IN0020190537",
-      "name": "2.50%GOLDBONDS2028SR-VIII",
-      "nseDirty": 12325.0,
-      "turnoverRs": 1292624.0,
-      "turnoverCr": 0.13
+      "nseDirty": 12386.79,
+      "turnoverRs": 1572119.02,
+      "turnoverCr": 0.16
     },
     {
       "symbol": "SGBMAR28X",
       "series": "GB",
       "isin": "IN0020190552",
       "name": "2.50%GOLDBONDS2028SR-X",
-      "nseDirty": 12300.0,
-      "turnoverRs": 172200.0,
-      "turnoverCr": 0.02
+      "nseDirty": 12301.0,
+      "turnoverRs": 61674.03,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "SGBJUL29IV",
       "series": "GB",
       "isin": "IN0020210111",
       "name": "2.50%GOLDBONDS2029SR-IV",
-      "nseDirty": 12325.1,
-      "turnoverRs": 1015761.06,
-      "turnoverCr": 0.1
+      "nseDirty": 12401.0,
+      "turnoverRs": 2529486.51,
+      "turnoverCr": 0.25
     },
     {
       "symbol": "SGBJAN29IX",
       "series": "GB",
       "isin": "IN0020200377",
       "name": "2.50%GOLDBONDS2029SR-IX",
-      "nseDirty": 12340.0,
-      "turnoverRs": 1852657.12,
-      "turnoverCr": 0.19
+      "nseDirty": 12359.07,
+      "turnoverRs": 3133828.79,
+      "turnoverCr": 0.31
     },
     {
       "symbol": "SGBAUG29V",
       "series": "GB",
       "isin": "IN0020210129",
       "name": "2.50%GOLDBONDS2029SR-V",
-      "nseDirty": 12423.5,
-      "turnoverRs": 559936.74,
-      "turnoverCr": 0.06
+      "nseDirty": 12496.69,
+      "turnoverRs": 747806.92,
+      "turnoverCr": 0.07
     },
     {
       "symbol": "SGBD29VIII",
       "series": "GB",
       "isin": "IN0020210228",
       "name": "2.50%GOLDBONDS2029SR-VIII",
-      "nseDirty": 12366.62,
-      "turnoverRs": 1808912.4,
-      "turnoverCr": 0.18
+      "nseDirty": 12411.89,
+      "turnoverRs": 1658110.57,
+      "turnoverCr": 0.17
     },
     {
       "symbol": "SGBJAN29X",
       "series": "GB",
       "isin": "IN0020200385",
       "name": "2.50%GOLDBONDS2029SR-X",
-      "nseDirty": 12355.0,
-      "turnoverRs": 988652.23,
-      "turnoverCr": 0.1
+      "nseDirty": 12353.01,
+      "turnoverRs": 346415.77,
+      "turnoverCr": 0.03
     },
     {
       "symbol": "SGBFEB29XI",
       "series": "GB",
       "isin": "IN0020200393",
       "name": "2.50%GOLDBONDS2029SR-XI",
-      "nseDirty": 12340.0,
-      "turnoverRs": 1263006.99,
-      "turnoverCr": 0.13
+      "nseDirty": 12540.0,
+      "turnoverRs": 12540.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "SGBMR29XII",
       "series": "GB",
       "isin": "IN0020200427",
       "name": "2.50%GOLDBONDS2029SR-XII",
-      "nseDirty": 12351.53,
-      "turnoverRs": 3107952.9,
-      "turnoverCr": 0.31
+      "nseDirty": 12396.9,
+      "turnoverRs": 1559627.48,
+      "turnoverCr": 0.16
     },
     {
       "symbol": "SGBJUN30",
       "series": "GB",
       "isin": "IN0020220045",
       "name": "2.50%GOLDBONDS2030SR-I",
-      "nseDirty": 12395.62,
-      "turnoverRs": 958332.01,
-      "turnoverCr": 0.1
+      "nseDirty": 12469.9,
+      "turnoverRs": 1214770.45,
+      "turnoverCr": 0.12
     },
     {
       "symbol": "SGBAUG30",
       "series": "GB",
       "isin": "IN0020220078",
       "name": "2.50%GOLDBONDS2030SR-II",
-      "nseDirty": 12523.73,
-      "turnoverRs": 1511613.33,
-      "turnoverCr": 0.15
+      "nseDirty": 12515.64,
+      "turnoverRs": 1928223.8,
+      "turnoverCr": 0.19
     },
     {
       "symbol": "SGBDE30III",
       "series": "GB",
       "isin": "IN0020220110",
       "name": "2.50%GOLDBONDS2030SR-III",
-      "nseDirty": 12560.03,
-      "turnoverRs": 1266815.91,
-      "turnoverCr": 0.13
+      "nseDirty": 12520.0,
+      "turnoverRs": 1554648.35,
+      "turnoverCr": 0.16
     },
     {
       "symbol": "SGBJAN30IX",
       "series": "GB",
       "isin": "IN0020210236",
       "name": "2.50%GOLDBONDS2030SR-IX",
-      "nseDirty": 12349.44,
-      "turnoverRs": 3013235.0,
-      "turnoverCr": 0.3
+      "nseDirty": 12436.96,
+      "turnoverRs": 991834.3,
+      "turnoverCr": 0.1
     },
     {
       "symbol": "SGBMAR30X",
       "series": "GB",
       "isin": "IN0020210319",
       "name": "2.50%GOLDBONDS2030SR-X",
-      "nseDirty": 12503.23,
-      "turnoverRs": 1726364.19,
-      "turnoverCr": 0.17
+      "nseDirty": 12400.0,
+      "turnoverRs": 151220.0,
+      "turnoverCr": 0.02
     },
     {
       "symbol": "SGBJUN31I",
       "series": "GB",
       "isin": "IN0020230069",
       "name": "2.50%GOLDBONDS2031SR-I",
-      "nseDirty": 12604.13,
-      "turnoverRs": 11838578.76,
-      "turnoverCr": 1.18
+      "nseDirty": 12699.57,
+      "turnoverRs": 8812152.74,
+      "turnoverCr": 0.88
     },
     {
       "symbol": "SGBSEP31II",
       "series": "GB",
       "isin": "IN0020230093",
       "name": "2.50%GOLDBONDS2031SR-II",
-      "nseDirty": 12729.3,
-      "turnoverRs": 12495038.19,
-      "turnoverCr": 1.25
+      "nseDirty": 12768.9,
+      "turnoverRs": 7334029.31,
+      "turnoverCr": 0.73
     },
     {
       "symbol": "SGBDE31III",
       "series": "GB",
       "isin": "IN0020230168",
       "name": "2.50%GOLDBONDS2031SR-III",
-      "nseDirty": 12835.61,
-      "turnoverRs": 8381314.46,
-      "turnoverCr": 0.84
+      "nseDirty": 12961.34,
+      "turnoverRs": 13676472.42,
+      "turnoverCr": 1.37
     },
     {
       "symbol": "SGBMAR31IV",
       "series": "GB",
       "isin": "IN0020220169",
       "name": "2.50%GOLDBONDS2031SR-IV",
-      "nseDirty": 12684.08,
-      "turnoverRs": 1858561.55,
-      "turnoverCr": 0.19
+      "nseDirty": 12618.25,
+      "turnoverRs": 9476722.76,
+      "turnoverCr": 0.95
     },
     {
       "symbol": "SGBFEB32IV",
       "series": "GB",
       "isin": "IN0020230184",
       "name": "2.50%GOLDBONDS2032SR-IV",
-      "nseDirty": 13237.09,
-      "turnoverRs": 12815407.52,
-      "turnoverCr": 1.28
+      "nseDirty": 13262.61,
+      "turnoverRs": 14247193.36,
+      "turnoverCr": 1.42
     },
     {
       "symbol": "620GS2029",
       "series": "GS",
       "isin": "IN0020260058",
       "name": "GOI LOAN   6.20% 2029",
-      "nseDirty": 100.11,
-      "turnoverRs": 50055.0,
-      "turnoverCr": 0.01
+      "nseDirty": 101.0,
+      "turnoverRs": 5050.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "657GS2033A",
       "series": "GS",
       "isin": "IN0020260066",
       "name": "GOI LOAN   6.57% 2033",
-      "nseDirty": 98.05,
-      "turnoverRs": 68745.0,
-      "turnoverCr": 0.01
+      "nseDirty": 100.0,
+      "turnoverRs": 1000.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "679GS2031",
       "series": "GS",
       "isin": "IN0020240191",
       "name": "GOI LOAN   6.79% 2031",
-      "nseDirty": 99.9,
-      "turnoverRs": 41958.0,
+      "nseDirty": 97.01,
+      "turnoverRs": 533555.0,
+      "turnoverCr": 0.05
+    },
+    {
+      "symbol": "698GR2054",
+      "series": "GS",
+      "isin": "IN0020240175",
+      "name": "GOI LOAN   6.98% 2054",
+      "nseDirty": 96.72,
+      "turnoverRs": 374.0,
       "turnoverCr": 0.0
     },
     {
@@ -404,9 +377,27 @@
       "series": "GS",
       "isin": "IN0020240142",
       "name": "GOI LOAN   7.09% 2074",
-      "nseDirty": 92.64,
-      "turnoverRs": 2750537.29,
-      "turnoverCr": 0.28
+      "nseDirty": 92.5,
+      "turnoverRs": 2034948.96,
+      "turnoverCr": 0.2
+    },
+    {
+      "symbol": "591GS2028",
+      "series": "GS",
+      "isin": "IN0020250034",
+      "name": "GOI LOAN  5.91% 2028",
+      "nseDirty": 98.5,
+      "turnoverRs": 502448.5,
+      "turnoverCr": 0.05
+    },
+    {
+      "symbol": "603GS2029",
+      "series": "GS",
+      "isin": "IN0020250125",
+      "name": "GOI LOAN  6.03% 2029",
+      "nseDirty": 99.88,
+      "turnoverRs": 9988.12,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "610GS2031",
@@ -422,53 +413,53 @@
       "series": "GS",
       "isin": "IN0020250141",
       "name": "GOI LOAN  6.36% 2031",
-      "nseDirty": 99.5,
-      "turnoverRs": 67461.0,
-      "turnoverCr": 0.01
+      "nseDirty": 99.0,
+      "turnoverRs": 1188.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "653GS2031",
       "series": "GS",
       "isin": "IN0020260074",
       "name": "GOI LOAN  6.53% 2031",
-      "nseDirty": 98.1,
-      "turnoverRs": 9810.0,
+      "nseDirty": 100.0,
+      "turnoverRs": 20696.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "664GS2035",
+      "symbol": "654GS2032",
       "series": "GS",
-      "isin": "IN0020210020",
-      "name": "GOI LOAN  6.64% 2035",
-      "nseDirty": 96.64,
-      "turnoverRs": 2609.28,
-      "turnoverCr": 0.0
+      "isin": "IN0020210244",
+      "name": "GOI LOAN  6.54% 2032",
+      "nseDirty": 102.1,
+      "turnoverRs": 102203.5,
+      "turnoverCr": 0.01
+    },
+    {
+      "symbol": "667GS2035",
+      "series": "GS",
+      "isin": "IN0020210152",
+      "name": "GOI LOAN  6.67% 2035",
+      "nseDirty": 97.0,
+      "turnoverRs": 97000.0,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "667GS2050",
       "series": "GS",
       "isin": "IN0020200252",
       "name": "GOI LOAN  6.67% 2050",
-      "nseDirty": 90.5,
-      "turnoverRs": 1884385.5,
-      "turnoverCr": 0.19
+      "nseDirty": 89.75,
+      "turnoverRs": 1111402.25,
+      "turnoverCr": 0.11
     },
     {
       "symbol": "668GS2033",
       "series": "GS",
       "isin": "IN0020250133",
       "name": "GOI LOAN  6.68% 2033",
-      "nseDirty": 99.13,
-      "turnoverRs": 9913.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "668GS2040",
-      "series": "GS",
-      "isin": "IN0020250042",
-      "name": "GOI LOAN  6.68% 2040",
-      "nseDirty": 98.75,
-      "turnoverRs": 118238.0,
+      "nseDirty": 99.3,
+      "turnoverRs": 65030.5,
       "turnoverCr": 0.01
     },
     {
@@ -477,7 +468,7 @@
       "isin": "IN0020200401",
       "name": "GOI LOAN  6.76% 2061",
       "nseDirty": 93.0,
-      "turnoverRs": 82754.9,
+      "turnoverRs": 81716.9,
       "turnoverCr": 0.01
     },
     {
@@ -486,7 +477,7 @@
       "isin": "IN0020200187",
       "name": "GOI LOAN  6.8% 2060",
       "nseDirty": 91.49,
-      "turnoverRs": 182.98,
+      "turnoverRs": 91.49,
       "turnoverCr": 0.0
     },
     {
@@ -494,26 +485,26 @@
       "series": "GS",
       "isin": "IN0020250018",
       "name": "GOI LOAN  6.90% 2065",
-      "nseDirty": 90.85,
-      "turnoverRs": 2162639.38,
-      "turnoverCr": 0.22
+      "nseDirty": 90.58,
+      "turnoverRs": 7816485.83,
+      "turnoverCr": 0.78
     },
     {
       "symbol": "694GS2036",
       "series": "GS",
       "isin": "IN0020260025",
       "name": "GOI LOAN  6.94% 2036",
-      "nseDirty": 98.89,
-      "turnoverRs": 1081669.97,
-      "turnoverCr": 0.11
+      "nseDirty": 98.94,
+      "turnoverRs": 2958371.5,
+      "turnoverCr": 0.3
     },
     {
       "symbol": "695GS2061",
       "series": "GS",
       "isin": "IN0020210202",
       "name": "GOI LOAN  6.95% 2061",
-      "nseDirty": 92.2,
-      "turnoverRs": 4794.44,
+      "nseDirty": 92.24,
+      "turnoverRs": 184.48,
       "turnoverCr": 0.0
     },
     {
@@ -521,36 +512,18 @@
       "series": "GS",
       "isin": "IN0020210194",
       "name": "GOI LOAN  6.99% 2051",
-      "nseDirty": 92.78,
-      "turnoverRs": 414199.69,
-      "turnoverCr": 0.04
+      "nseDirty": 92.5,
+      "turnoverRs": 102463.5,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "702GS2027",
       "series": "GS",
       "isin": "IN0020240043",
       "name": "GOI LOAN  7.02% 2027",
-      "nseDirty": 100.2,
-      "turnoverRs": 5096973.44,
-      "turnoverCr": 0.51
-    },
-    {
-      "symbol": "704GS2029",
-      "series": "GS",
-      "isin": "IN0020240050",
-      "name": "GOI LOAN  7.04% 2029",
-      "nseDirty": 100.5,
-      "turnoverRs": 149041.5,
-      "turnoverCr": 0.01
-    },
-    {
-      "symbol": "706GS2028",
-      "series": "GS",
-      "isin": "IN0020230010",
-      "name": "GOI LOAN  7.06% 2028",
-      "nseDirty": 101.53,
-      "turnoverRs": 149959.81,
-      "turnoverCr": 0.01
+      "nseDirty": 100.59,
+      "turnoverRs": 1016598.86,
+      "turnoverCr": 0.1
     },
     {
       "symbol": "706GS2041",
@@ -558,25 +531,43 @@
       "isin": "IN0020260041",
       "name": "GOI LOAN  7.06% 2041",
       "nseDirty": 100.0,
-      "turnoverRs": 5158951.55,
-      "turnoverCr": 0.52
+      "turnoverRs": 4633987.45,
+      "turnoverCr": 0.46
     },
     {
       "symbol": "709GS2054",
       "series": "GS",
       "isin": "IN0020240118",
       "name": "GOI LOAN  7.09% 2054",
-      "nseDirty": 96.5,
-      "turnoverRs": 803773.0,
-      "turnoverCr": 0.08
+      "nseDirty": 95.99,
+      "turnoverRs": 5029087.52,
+      "turnoverCr": 0.5
+    },
+    {
+      "symbol": "71GS2034",
+      "series": "GS",
+      "isin": "IN0020240019",
+      "name": "GOI LOAN  7.1% 2034",
+      "nseDirty": 99.28,
+      "turnoverRs": 10223.84,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "717GS2030",
       "series": "GS",
       "isin": "IN0020230036",
       "name": "GOI LOAN  7.17% 2030",
-      "nseDirty": 102.2,
-      "turnoverRs": 223698.0,
+      "nseDirty": 101.1,
+      "turnoverRs": 535070.7,
+      "turnoverCr": 0.05
+    },
+    {
+      "symbol": "718GS2033",
+      "series": "GS",
+      "isin": "IN0020230085",
+      "name": "GOI LOAN  7.18% 2033",
+      "nseDirty": 101.9,
+      "turnoverRs": 223615.0,
       "turnoverCr": 0.02
     },
     {
@@ -584,89 +575,98 @@
       "series": "GS",
       "isin": "IN0020230077",
       "name": "GOI LOAN  7.18% 2037",
-      "nseDirty": 102.9,
-      "turnoverRs": 30827.9,
-      "turnoverCr": 0.0
+      "nseDirty": 103.39,
+      "turnoverRs": 1600062.27,
+      "turnoverCr": 0.16
     },
     {
       "symbol": "721GS2036",
       "series": "GS",
       "isin": "IN0020260090",
       "name": "GOI LOAN  7.21% 2036",
-      "nseDirty": 99.9,
-      "turnoverRs": 40859.1,
-      "turnoverCr": 0.0
+      "nseDirty": 100.28,
+      "turnoverRs": 320434.0,
+      "turnoverCr": 0.03
     },
     {
       "symbol": "723GS2039",
       "series": "GS",
       "isin": "IN0020240027",
       "name": "GOI LOAN  7.23% 2039",
-      "nseDirty": 100.3,
-      "turnoverRs": 5275830.6,
-      "turnoverCr": 0.53
+      "nseDirty": 100.0,
+      "turnoverRs": 5500.0,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "724GS2055",
       "series": "GS",
       "isin": "IN0020250075",
       "name": "GOI LOAN  7.24% 2055",
-      "nseDirty": 97.2,
-      "turnoverRs": 13534462.41,
-      "turnoverCr": 1.35
+      "nseDirty": 97.15,
+      "turnoverRs": 3168225.6,
+      "turnoverCr": 0.32
     },
     {
       "symbol": "725GS2063",
       "series": "GS",
       "isin": "IN0020230044",
       "name": "GOI LOAN  7.25% 2063",
-      "nseDirty": 94.04,
-      "turnoverRs": 37781783.13,
-      "turnoverCr": 3.78
+      "nseDirty": 93.9,
+      "turnoverRs": 47311511.89,
+      "turnoverCr": 4.73
     },
     {
       "symbol": "726GS2032",
       "series": "GS",
       "isin": "IN0020220060",
       "name": "GOI LOAN  7.26% 2032",
-      "nseDirty": 103.5,
-      "turnoverRs": 2087675.84,
-      "turnoverCr": 0.21
+      "nseDirty": 104.0,
+      "turnoverRs": 2534570.1,
+      "turnoverCr": 0.25
+    },
+    {
+      "symbol": "726GS2033",
+      "series": "GS",
+      "isin": "IN0020220151",
+      "name": "GOI LOAN  7.26% 2033",
+      "nseDirty": 103.0,
+      "turnoverRs": 84082.98,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "73GS2053",
       "series": "GS",
       "isin": "IN0020230051",
       "name": "GOI LOAN  7.3% 2053",
-      "nseDirty": 95.67,
-      "turnoverRs": 1572741.07,
-      "turnoverCr": 0.16
-    },
-    {
-      "symbol": "732GS2030",
-      "series": "GS",
-      "isin": "IN0020230135",
-      "name": "GOI LOAN  7.32% 2030",
-      "nseDirty": 101.0,
-      "turnoverRs": 43407.0,
-      "turnoverCr": 0.0
+      "nseDirty": 95.75,
+      "turnoverRs": 3062332.88,
+      "turnoverCr": 0.31
     },
     {
       "symbol": "734GS2064",
       "series": "GS",
       "isin": "IN0020240035",
       "name": "GOI LOAN  7.34% 2064",
-      "nseDirty": 96.06,
-      "turnoverRs": 17981263.74,
-      "turnoverCr": 1.8
+      "nseDirty": 95.93,
+      "turnoverRs": 7504254.96,
+      "turnoverCr": 0.75
+    },
+    {
+      "symbol": "736GS2052",
+      "series": "GS",
+      "isin": "IN0020220086",
+      "name": "GOI LOAN  7.36% 2052",
+      "nseDirty": 100.0,
+      "turnoverRs": 259300.0,
+      "turnoverCr": 0.03
     },
     {
       "symbol": "737GS2028",
       "series": "GS",
       "isin": "IN0020230101",
       "name": "GOI LOAN  7.37% 2028",
-      "nseDirty": 101.81,
-      "turnoverRs": 59250.42,
+      "nseDirty": 103.0,
+      "turnoverRs": 122592.0,
       "turnoverCr": 0.01
     },
     {
@@ -674,44 +674,35 @@
       "series": "GS",
       "isin": "IN0020220094",
       "name": "GOI LOAN  7.4% 2062",
-      "nseDirty": 99.0,
-      "turnoverRs": 152584.0,
-      "turnoverCr": 0.02
+      "nseDirty": 102.5,
+      "turnoverRs": 54050.0,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "741GS2036",
       "series": "GS",
       "isin": "IN0020220102",
       "name": "GOI LOAN  7.41% 2036",
-      "nseDirty": 102.6,
-      "turnoverRs": 1541524.99,
-      "turnoverCr": 0.15
+      "nseDirty": 102.2,
+      "turnoverRs": 7859073.54,
+      "turnoverCr": 0.79
     },
     {
       "symbol": "743GS2076",
       "series": "GS",
       "isin": "IN0020250117",
       "name": "GOI LOAN  7.43% 2076",
-      "nseDirty": 99.35,
-      "turnoverRs": 804638.06,
-      "turnoverCr": 0.08
+      "nseDirty": 98.99,
+      "turnoverRs": 6879303.72,
+      "turnoverCr": 0.69
     },
     {
       "symbol": "746GS2073",
       "series": "GS",
       "isin": "IN0020230127",
       "name": "GOI LOAN  7.46% 2073",
-      "nseDirty": 98.0,
-      "turnoverRs": 431593.58,
-      "turnoverCr": 0.04
-    },
-    {
-      "symbol": "750GS2056",
-      "series": "GS",
-      "isin": "IN0020260017",
-      "name": "GOI LOAN  7.50% 2056",
-      "nseDirty": 100.0,
-      "turnoverRs": 807450.25,
+      "nseDirty": 97.98,
+      "turnoverRs": 757220.6,
       "turnoverCr": 0.08
     },
     {
@@ -719,72 +710,63 @@
       "series": "GS",
       "isin": "IN0020220029",
       "name": "GOI LOAN  7.54% 2036",
-      "nseDirty": 102.67,
-      "turnoverRs": 116937296.5,
-      "turnoverCr": 11.69
+      "nseDirty": 102.56,
+      "turnoverRs": 145705843.71,
+      "turnoverCr": 14.57
     },
     {
       "symbol": "763GS2056",
       "series": "GS",
       "isin": "IN0020260082",
       "name": "GOI LOAN  7.63% 2056",
-      "nseDirty": 100.4,
-      "turnoverRs": 1110406.22,
-      "turnoverCr": 0.11
+      "nseDirty": 100.71,
+      "turnoverRs": 17014594.05,
+      "turnoverCr": 1.7
     },
     {
       "symbol": "771GS2066",
       "series": "GS",
       "isin": "IN0020260033",
       "name": "GOI LOAN  7.71% 2066",
-      "nseDirty": 100.46,
-      "turnoverRs": 14808788.8,
-      "turnoverCr": 1.48
+      "nseDirty": 100.15,
+      "turnoverRs": 19614893.99,
+      "turnoverCr": 1.96
+    },
+    {
+      "symbol": "645GS2029",
+      "series": "GS",
+      "isin": "IN0020190362",
+      "name": "GOI LOAN 6.45% 2029",
+      "nseDirty": 101.25,
+      "turnoverRs": 101.25,
+      "turnoverCr": 0.0
+    },
+    {
+      "symbol": "706GS2046",
+      "series": "GS",
+      "isin": "IN0020160068",
+      "name": "GOI LOAN 7.06% 2046",
+      "nseDirty": 107.5,
+      "turnoverRs": 107.5,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "710GS2029",
       "series": "GS",
       "isin": "IN0020220011",
       "name": "GOI LOAN 7.10% 2029",
-      "nseDirty": 101.91,
-      "turnoverRs": 641492.5,
-      "turnoverCr": 0.06
+      "nseDirty": 102.5,
+      "turnoverRs": 104549.9,
+      "turnoverCr": 0.01
     },
     {
       "symbol": "738GS2027",
       "series": "GS",
       "isin": "IN0020220037",
       "name": "GOI LOAN 7.38% 2027",
-      "nseDirty": 100.45,
-      "turnoverRs": 3443038.51,
-      "turnoverCr": 0.34
-    },
-    {
-      "symbol": "74GS2035",
-      "series": "GS",
-      "isin": "IN0020050012",
-      "name": "GOI LOAN 7.40% 2035",
-      "nseDirty": 103.0,
-      "turnoverRs": 12023.8,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "75GS2034",
-      "series": "GS",
-      "isin": "IN0020040039",
-      "name": "GOI LOAN 7.50% 2034",
-      "nseDirty": 102.65,
-      "turnoverRs": 102.65,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "757GS2033",
-      "series": "GS",
-      "isin": "IN0020190065",
-      "name": "GOI LOAN 7.57% 2033",
-      "nseDirty": 102.31,
-      "turnoverRs": 15346.5,
-      "turnoverCr": 0.0
+      "nseDirty": 100.72,
+      "turnoverRs": 3712837.42,
+      "turnoverCr": 0.37
     },
     {
       "symbol": "772GS2049",
@@ -792,7 +774,7 @@
       "isin": "IN0020190032",
       "name": "GOI LOAN 7.72% 2049",
       "nseDirty": 107.0,
-      "turnoverRs": 10379.0,
+      "turnoverRs": 21400.0,
       "turnoverCr": 0.0
     },
     {
@@ -800,134 +782,161 @@
       "series": "GS",
       "isin": "IN0020020106",
       "name": "GOI LOAN 7.95% 2032",
-      "nseDirty": 105.88,
-      "turnoverRs": 935292.5,
-      "turnoverCr": 0.09
+      "nseDirty": 107.8,
+      "turnoverRs": 815500.0,
+      "turnoverCr": 0.08
+    },
+    {
+      "symbol": "824GS2027",
+      "series": "GS",
+      "isin": "IN0020060078",
+      "name": "GOI LOAN 8.24%2027",
+      "nseDirty": 104.03,
+      "turnoverRs": 210172.25,
+      "turnoverCr": 0.02
+    },
+    {
+      "symbol": "883GS2041",
+      "series": "GS",
+      "isin": "IN0020110063",
+      "name": "GOI LOAN 8.83% 2041",
+      "nseDirty": 110.0,
+      "turnoverRs": 2186.3,
+      "turnoverCr": 0.0
     },
     {
       "symbol": "897GS2030",
       "series": "GS",
       "isin": "IN0020110055",
       "name": "GOI LOAN 8.97% 2030",
-      "nseDirty": 108.48,
-      "turnoverRs": 164267.68,
-      "turnoverCr": 0.02
+      "nseDirty": 108.99,
+      "turnoverRs": 283396.5,
+      "turnoverCr": 0.03
     },
     {
       "symbol": "92GS2030",
       "series": "GS",
       "isin": "IN0020130053",
       "name": "GOI LOAN 9.20% 2030",
-      "nseDirty": 108.96,
-      "turnoverRs": 928824.57,
-      "turnoverCr": 0.09
+      "nseDirty": 110.61,
+      "turnoverRs": 11212207.17,
+      "turnoverCr": 1.12
     },
     {
-      "symbol": "182D110327",
+      "symbol": "182D130527",
       "series": "TB",
-      "isin": "IN002026Y238",
-      "name": "GOI TBILL 182D-11/03/27",
-      "nseDirty": 98.8,
-      "turnoverRs": 146999.0,
+      "isin": "IN002026Y329",
+      "name": "GOI TBILL 182D-13/05/27",
+      "nseDirty": 97.7,
+      "turnoverRs": 38912.0,
+      "turnoverCr": 0.0
+    },
+    {
+      "symbol": "182D170627",
+      "series": "TB",
+      "isin": "IN002026Y378",
+      "name": "GOI TBILL 182D-17/06/27",
+      "nseDirty": 97.0,
+      "turnoverRs": 67900.0,
       "turnoverCr": 0.01
     },
     {
-      "symbol": "182D200527",
+      "symbol": "364D070127",
       "series": "TB",
-      "isin": "IN002026Y337",
-      "name": "GOI TBILL 182D-20/05/27",
-      "nseDirty": 97.5,
-      "turnoverRs": 9750.0,
-      "turnoverCr": 0.0
+      "isin": "IN002025Z401",
+      "name": "GOI TBILL 364D-07/01/27",
+      "nseDirty": 99.8,
+      "turnoverRs": 3024348.0,
+      "turnoverCr": 0.3
     },
     {
       "symbol": "364D091227",
       "series": "TB",
       "isin": "IN002026Z367",
       "name": "GOI TBILL 364D-09/12/27",
-      "nseDirty": 94.0,
-      "turnoverRs": 56400.0,
-      "turnoverCr": 0.01
+      "nseDirty": 93.85,
+      "turnoverRs": 28155.0,
+      "turnoverCr": 0.0
+    },
+    {
+      "symbol": "364D301227",
+      "series": "TB",
+      "isin": "IN002026Z391",
+      "name": "GOI TBILL 364D-30/12/27",
+      "nseDirty": 98.11,
+      "turnoverRs": 19611.0,
+      "turnoverCr": 0.0
+    },
+    {
+      "symbol": "91D040227",
+      "series": "TB",
+      "isin": "IN002026X313",
+      "name": "GOI TBILL 91D-04/02/27",
+      "nseDirty": 99.49,
+      "turnoverRs": 258674.0,
+      "turnoverCr": 0.03
     },
     {
       "symbol": "91D040327",
       "series": "TB",
       "isin": "IN002026X354",
       "name": "GOI TBILL 91D-04/03/27",
-      "nseDirty": 98.7,
-      "turnoverRs": 1914782.0,
-      "turnoverCr": 0.19
+      "nseDirty": 99.03,
+      "turnoverRs": 1633995.0,
+      "turnoverCr": 0.16
     },
     {
-      "symbol": "91D110227",
+      "symbol": "91D180227",
       "series": "TB",
-      "isin": "IN002026X321",
-      "name": "GOI TBILL 91D-11/02/27",
-      "nseDirty": 99.04,
-      "turnoverRs": 9904.0,
+      "isin": "IN002026X339",
+      "name": "GOI TBILL 91D-18/02/27",
+      "nseDirty": 99.2,
+      "turnoverRs": 39656.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "91D140127",
-      "series": "TB",
-      "isin": "IN002026X289",
-      "name": "GOI TBILL 91D-14/01/27",
-      "nseDirty": 99.79,
-      "turnoverRs": 189565.0,
-      "turnoverCr": 0.02
-    },
-    {
-      "symbol": "91D250227",
-      "series": "TB",
-      "isin": "IN002026X347",
-      "name": "GOI TBILL 91D-25/02/27",
-      "nseDirty": 99.0,
-      "turnoverRs": 39600.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "91D280127",
-      "series": "TB",
-      "isin": "IN002026X305",
-      "name": "GOI TBILL 91D-28/01/27",
-      "nseDirty": 99.54,
-      "turnoverRs": 79632.0,
-      "turnoverCr": 0.01
-    },
-    {
-      "symbol": "687AP35",
+      "symbol": "767GA33A",
       "series": "SG",
-      "isin": "IN1020200425",
-      "name": "SDL AP 6.87% 2035",
-      "nseDirty": 91.41,
-      "turnoverRs": 18240.0,
+      "isin": "IN1420230204",
+      "name": "SDL GA 7.67% 2033",
+      "nseDirty": 97.45,
+      "turnoverRs": 9745.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "749GA33",
+      "symbol": "764GJ34",
       "series": "SG",
-      "isin": "IN1420230063",
-      "name": "SDL GA 7.49% 2033",
-      "nseDirty": 96.4,
-      "turnoverRs": 9640.0,
+      "isin": "IN1520230211",
+      "name": "SDL GJ 7.64% 2034",
+      "nseDirty": 100.5,
+      "turnoverRs": 30150.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "805HR41",
+      "symbol": "742HR32",
       "series": "SG",
-      "isin": "IN1620260076",
-      "name": "SDL HR 8.05% 2041",
-      "nseDirty": 100.0,
-      "turnoverRs": 10000.0,
+      "isin": "IN1620250424",
+      "name": "SDL HR 7.42% 2032",
+      "nseDirty": 98.0,
+      "turnoverRs": 9800.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "733KA33",
+      "symbol": "758JH31",
       "series": "SG",
-      "isin": "IN1920250157",
-      "name": "SDL KA 7.33% 2033",
-      "nseDirty": 96.39,
-      "turnoverRs": 9639.0,
+      "isin": "IN3720220034",
+      "name": "SDL JH 7.58% 2031",
+      "nseDirty": 96.87,
+      "turnoverRs": 9687.0,
+      "turnoverCr": 0.0
+    },
+    {
+      "symbol": "714JK40",
+      "series": "SG",
+      "isin": "IN4920250078",
+      "name": "SDL JK 7.14% 2040",
+      "nseDirty": 94.0,
+      "turnoverRs": 9400.0,
       "turnoverCr": 0.0
     },
     {
@@ -935,98 +944,35 @@
       "series": "SG",
       "isin": "IN1920230142",
       "name": "SDL KA 7.64% 2039",
-      "nseDirty": 97.63,
-      "turnoverRs": 9763.0,
+      "nseDirty": 97.84,
+      "turnoverRs": 9784.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "768KA37",
+      "symbol": "709MH31",
       "series": "SG",
-      "isin": "IN1920230159",
-      "name": "SDL KA 7.68% 2037",
-      "nseDirty": 96.47,
-      "turnoverRs": 9647.0,
+      "isin": "IN2220260078",
+      "name": "SDL MH 7.09% 2031",
+      "nseDirty": 96.29,
+      "turnoverRs": 9629.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "71MH33",
+      "symbol": "71MH36",
       "series": "SG",
-      "isin": "IN2220240260",
-      "name": "SDL MH 7.1% 2033",
-      "nseDirty": 93.52,
-      "turnoverRs": 9352.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "725MH37",
-      "series": "SG",
-      "isin": "IN2220250376",
-      "name": "SDL MH 7.25% 2037",
-      "nseDirty": 91.24,
-      "turnoverRs": 18281.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "713TN47",
-      "series": "SG",
-      "isin": "IN3120210338",
-      "name": "SDL TN 7.13% 2047",
+      "isin": "IN2220210206",
+      "name": "SDL MH 7.1% 2036",
       "nseDirty": 95.0,
       "turnoverRs": 9500.0,
       "turnoverCr": 0.0
     },
     {
-      "symbol": "731TN33A",
+      "symbol": "815RJ47",
       "series": "SG",
-      "isin": "IN3120250698",
-      "name": "SDL TN 7.31% 2033",
-      "nseDirty": 96.25,
-      "turnoverRs": 9625.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "750TN32",
-      "series": "SG",
-      "isin": "IN3120260010",
-      "name": "SDL TN 7.50% 2032",
-      "nseDirty": 98.0,
-      "turnoverRs": 980000.0,
-      "turnoverCr": 0.1
-    },
-    {
-      "symbol": "709TS34",
-      "series": "SG",
-      "isin": "IN4520210126",
-      "name": "SDL TS 7.09% 2034",
-      "nseDirty": 96.19,
-      "turnoverRs": 9619.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "776TS39",
-      "series": "SG",
-      "isin": "IN4520250684",
-      "name": "SDL TS 7.76% 2039",
-      "nseDirty": 98.13,
-      "turnoverRs": 9813.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "801TS47",
-      "series": "SG",
-      "isin": "IN4520260154",
-      "name": "SDL TS 8.01% 2047",
-      "nseDirty": 99.9,
-      "turnoverRs": 48058.0,
-      "turnoverCr": 0.0
-    },
-    {
-      "symbol": "758WB35",
-      "series": "SG",
-      "isin": "IN3420260041",
-      "name": "SDL WB 7.58% 2035",
-      "nseDirty": 97.02,
-      "turnoverRs": 9702.0,
+      "isin": "IN2920260154",
+      "name": "SDL RJ 8.15% 2047",
+      "nseDirty": 100.0,
+      "turnoverRs": 30000.0,
       "turnoverCr": 0.0
     }
   ]
